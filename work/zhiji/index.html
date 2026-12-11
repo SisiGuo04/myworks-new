@@ -82,7 +82,6 @@
     <div class="shell">
       <a class="back-link" href="../../work/">← All work</a>
       <div class="project-title" data-reveal>
-        <span class="project-ghost-index" aria-hidden="true">04</span>
         <p class="eyebrow">04 / Case study · AI & Agents / Product & Interface</p>
         <h1>Zhiji</h1>
         <p class="project-subtitle">知己 — a local-first career agent.</p>
@@ -101,50 +100,134 @@
   <section class="project-body">
     <div class="shell">
       <div class="project-layout">
-      <aside class="project-rail" aria-label="Case study contents">
-        <div class="rail-inner">
-          <p class="rail-label">Contents</p>
-          <ol class="rail-list">
-            <li><a class="rail-link" href="#local" data-rail-link="local"><span>01</span>Why local-first</a></li><li><a class="rail-link" href="#evidence" data-rail-link="evidence"><span>02</span>Evidence, not invention</a></li><li><a class="rail-link" href="#ocr" data-rail-link="ocr"><span>03</span>OCR and ingestion</a></li><li><a class="rail-link" href="#resume" data-rail-link="resume"><span>04</span>Resume, tailored</a></li><li><a class="rail-link" href="#design" data-rail-link="design"><span>05</span>Design</a></li><li><a class="rail-link" href="#reflection" data-rail-link="reflection"><span>06</span>Reflection</a></li>
-          </ol>
-          <span class="rail-line" aria-hidden="true"></span>
-        </div>
-      </aside>
-      <div class="project-content">
-        <div class="project-lead-wrap" data-reveal>
-          <p class="project-lead">知己把你的简历、项目复盘、作品和照片变成一座可检索的私人资料库。回答与简历都从资料里取证，每个结论都能点回原文。</p>
-          <div class="project-facts"><div class="fact"><span class="fact-value">2</span><span class="fact-label">Retrieval signals</span></div><div class="fact"><span class="fact-value">Local</span><span class="fact-label">Data storage</span></div><div class="fact"><span class="fact-value">0</span><span class="fact-label">Cloud required with Ollama</span></div></div>
-        </div>
-        <div class="prose">
-          <section class="prose-section" id="local" aria-labelledby="local-title" data-reveal>
-            <p class="prose-kicker">01</p>
-            <h2 id="local-title">Why local-first</h2>
-            <p>通用模型很会写简历，但它不了解你。把简历、证件照和项目文档上传到某个云端工具，也未必是每个人都愿意做的交换。</p>
-<p>知己选择本地优先：资料存在本机，用 Ollama 时模型也在本机；只有你主动选择云端 API 时，当前问题和检索片段才会离开设备。</p>
-<blockquote><p>当每条回答都带着出处，用户会更愿意把重要的事交给它；当出处不可靠，再流畅的回答也没有意义。</p></blockquote>
-          </section><section class="prose-section" id="evidence" aria-labelledby="evidence-title" data-reveal>
-            <p class="prose-kicker">02</p>
-            <h2 id="evidence-title">Evidence, not invention</h2>
-            <p>检索是向量 + BM25 的混合召回：BM25 负责精确命中，向量负责语义相近。回答只展示真正被引用的来源，时间与闲聊不触发检索。</p>
-<p>个人档案可以从已导入的简历一键识别；「给我我的证件照」「打开简历原件」这类请求，会从资料库里匹配原文件，而不是让模型编一个路径。</p>
+        <aside class="project-rail" aria-label="Case study contents">
+          <div class="rail-inner">
+            <p class="rail-label">Contents</p>
+            <ol class="rail-list">
+              <li><a class="rail-link" href="#brief" data-rail-link="brief"><span>01</span>The brief</a></li><li><a class="rail-link" href="#constraints" data-rail-link="constraints"><span>02</span>Constraints</a></li><li><a class="rail-link" href="#system" data-rail-link="system"><span>03</span>System</a></li><li><a class="rail-link" href="#decisions" data-rail-link="decisions"><span>04</span>Three decisions</a></li><li><a class="rail-link" href="#evidence" data-rail-link="evidence"><span>05</span>Evidence</a></li><li><a class="rail-link" href="#next" data-rail-link="next"><span>06</span>What I'd do next</a></li>
+            </ol>
+            <span class="rail-line" aria-hidden="true"></span>
+          </div>
+        </aside>
+
+        <div class="project-content">
+          <div class="project-lead-wrap" data-reveal>
+            <p class="project-lead">知己把你的简历、项目复盘、作品和照片变成一座可检索的私人资料库。回答与简历都从资料里取证，每个结论都能点回原文。</p>
+            <div class="project-facts"><div class="fact"><span class="fact-value">2</span><span class="fact-label">Retrieval signals</span></div><div class="fact"><span class="fact-value">Local</span><span class="fact-label">Data storage</span></div><div class="fact"><span class="fact-value">0</span><span class="fact-label">Cloud required with Ollama</span></div></div>
+          </div>
+
+          <div class="prose">
+            <section class="prose-section" id="brief" aria-labelledby="brief-title" data-reveal>
+              <p class="prose-kicker">01</p>
+              <h2 id="brief-title">The brief</h2>
+              <p>通用模型很会写简历，但它不了解你。把简历、证件照和项目文档上传到某个云端工具，也未必是每个人都愿意做的交换。</p><p>知己选择本地优先：资料存在本机，用 Ollama 时模型也在本机；只有你主动选择云端 API 时，当前问题和检索片段才会离开设备。</p>
+              <blockquote><p>当每条回答都带着出处，用户会更愿意把重要的事交给它；当出处不可靠，再流畅的回答也没有意义。</p></blockquote>
+            </section>
+
+            <section class="prose-section" id="constraints" aria-labelledby="constraints-title" data-reveal>
+              <p class="prose-kicker">02</p>
+              <h2 id="constraints-title">Constraints</h2>
+              <div class="constraint-grid" data-reveal>
+  <article class="constraint-card">
+    <span class="constraint-n">01</span>
+    <h3>资料不出本机</h3>
+    <p>默认本地存储；Ollama 本地推理；云端 API 是显式选择。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">02</span>
+    <h3>每个结论要有出处</h3>
+    <p>回答只展示真正被引用的来源，时间 / 闲聊不触发检索。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">03</span>
+    <h3>资料形态不统一</h3>
+    <p>PDF、Word、Markdown、图片、扫描件都要能进入同一套检索。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="system" aria-labelledby="system-title" data-reveal>
+              <p class="prose-kicker">03</p>
+              <h2 id="system-title">System</h2>
+              <p>检索是向量 + BM25 的混合召回：BM25 负责精确命中，向量负责语义相近。回答只展示真正被引用的来源。</p><p>资料库支持 PDF、Word、Markdown、TXT、图片和任意附件；扫描版 PDF、图片和 Word 内嵌图片走 macOS Vision 本地 OCR；HEIC 自动转 JPEG；原文件与识别文字都保留。</p>
+              <div class="system-map" data-reveal>
+  <div class="system-grid">
+    <div class="system-layer">
+      <span class="system-n">01</span>
+      <p class="system-label">Renderer</p>
+      <ul><li>React</li><li>Chat</li><li>Library</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">02</span>
+      <p class="system-label">Core</p>
+      <ul><li>Chunking</li><li>BM25</li><li>Vector</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">03</span>
+      <p class="system-label">Local AI</p>
+      <ul><li>Ollama</li><li>Vision OCR</li><li>Embeddings</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">04</span>
+      <p class="system-label">Storage</p>
+      <ul><li>SQLite</li><li>Docs</li><li>Files</li></ul>
+    </div>
+    
+  </div>
+</div>
+<div class="flow" data-reveal>
+  <div class="flow-step">
+    <span class="flow-n">01</span>
+    <h3>Import</h3>
+    <p>文件、扫描件、照片</p>
+  </div><div class="flow-step">
+    <span class="flow-n">02</span>
+    <h3>Retrieve</h3>
+    <p>向量 + BM25 混合召回</p>
+  </div><div class="flow-step">
+    <span class="flow-n">03</span>
+    <h3>Answer</h3>
+    <p>只从资料里取证</p>
+  </div><div class="flow-step">
+    <span class="flow-n">04</span>
+    <h3>Cite</h3>
+    <p>每个结论点回原文</p>
+  </div>
+</div>
 <figure class="prose-figure" data-reveal>
   <a class="figure-media media" href="../../assets/images/zhiji-chat-1500.webp" data-lightbox data-caption="对话：回答下方只列出真正使用的来源。" data-alt="知己对话界面，展示回答与来源引用。" style="--lqip:url('data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAwCdASocABMAPwF0rVCrJyQnMBgIAWAgCWkAzFgPSFHNHMpyjgAA/umG9xD3ubwInv6gkAyRfgruB4gDmbbb0KcPjAAA');background-color:#cfccc4">
     <img src="../../assets/images/zhiji-chat-960.webp" srcset="../../assets/images/zhiji-chat-480.webp 480w, ../../assets/images/zhiji-chat-960.webp 960w, ../../assets/images/zhiji-chat-1500.webp 1500w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="635" alt="知己对话界面，展示回答与来源引用。" loading="lazy" decoding="async" class="">
   </a>
   <figcaption>对话：回答下方只列出真正使用的来源。</figcaption>
 </figure>
-<figure class="prose-figure" data-reveal>
-  <a class="figure-media media" href="../../assets/images/zhiji-extract-1500.webp" data-lightbox data-caption="从简历识别档案：确认后写入个人档案。" data-alt="知己从简历识别个人档案的界面。" style="--lqip:url('data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASocABMAPvFip08ppaOiN/qoATAeCWkAz6AYxW8GAphQLOzR7AAA/u6hHeJRxN+ZiSzGLBBl3rZD3XBlhjJA/cPKQKm5QS6C9ezPN8hYUAA=');background-color:#94938f">
-    <img src="../../assets/images/zhiji-extract-960.webp" srcset="../../assets/images/zhiji-extract-480.webp 480w, ../../assets/images/zhiji-extract-960.webp 960w, ../../assets/images/zhiji-extract-1500.webp 1500w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="635" alt="知己从简历识别个人档案的界面。" loading="lazy" decoding="async" class="">
-  </a>
-  <figcaption>从简历识别档案：确认后写入个人档案。</figcaption>
-</figure>
-          </section><section class="prose-section" id="ocr" aria-labelledby="ocr-title" data-reveal>
-            <p class="prose-kicker">03</p>
-            <h2 id="ocr-title">OCR and ingestion</h2>
-            <p>资料库支持 PDF、Word、Markdown、TXT、图片和任意附件。扫描版 PDF、图片和 Word 内嵌图片会走 macOS Vision 本地 OCR；HEIC 自动转 JPEG；原文件与识别文字都保留，随时可以回看。</p>
-<p>切分、向量化和索引都在本机完成。换嵌入方案时，系统会自动重建索引，不需要用户理解向量库。</p>
-<div class="prose-grid" data-reveal>
+            </section>
+
+            <section class="prose-section" id="decisions" aria-labelledby="decisions-title" data-reveal>
+              <p class="prose-kicker">04</p>
+              <h2 id="decisions-title">Three decisions</h2>
+              <div class="decision-grid" data-reveal>
+  <article class="decision-card">
+    <span class="decision-n">01</span>
+    <h3>本地优先</h3>
+    <p>资料存在本机，Ollama 本地推理；只有显式选择云端 API 时才发送当前问题和检索片段。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>少一点开箱即用，多一点隐私和控制。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">02</span>
+    <h3>混合检索</h3>
+    <p>BM25 负责精确命中，向量负责语义相近；向量不可用时自动降级。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>实现更复杂，但中文资料和精确名词都能被找到。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">03</span>
+    <h3>引用是 UI 的一部分</h3>
+    <p>回答下方只列出真正使用的来源，点开可回原文。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>界面更重，但用户能判断答案是否可信。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="evidence" aria-labelledby="evidence-title" data-reveal>
+              <p class="prose-kicker">05</p>
+              <h2 id="evidence-title">Evidence</h2>
+              <p>个人档案可以从已导入的简历一键识别；「给我我的证件照」「打开简历原件」这类请求，会从资料库里匹配原文件，而不是让模型编一个路径。</p><p>把 JD 贴进对话，知己会结合个人档案和资料库生成简历正文，并保留可追溯的出处。</p>
+              <div class="prose-grid" data-reveal>
   <figure class="prose-grid-item">
     <a class="figure-media media" href="../../assets/images/zhiji-library-1500.webp" data-lightbox data-caption="资料库：文档、图片与附件统一管理。" data-alt="知己资料库界面。" style="--lqip:url('data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASocABMAPwFuq08rJqOiMAgBYCAJaQAAUqbHFNOyIYAA/umG9xD3ubwItM+CdV1DItBpfh1LA4bi9jgA');background-color:#d0cdc5">
       <img src="../../assets/images/zhiji-library-960.webp" srcset="../../assets/images/zhiji-library-480.webp 480w, ../../assets/images/zhiji-library-960.webp 960w, ../../assets/images/zhiji-library-1500.webp 1500w" sizes="(max-width: 640px) 92vw, 460px" width="960" height="635" alt="知己资料库界面。" loading="lazy" decoding="async" class="">
@@ -167,24 +250,23 @@
     <figcaption>个人档案：基本信息、工作、项目、教育与技能。</figcaption>
   </figure>
 </div>
-          </section><section class="prose-section" id="resume" aria-labelledby="resume-title" data-reveal>
-            <p class="prose-kicker">04</p>
-            <h2 id="resume-title">Resume, tailored</h2>
-            <p>把 JD 贴进对话，知己会结合个人档案和资料库生成简历正文。它不是把同一段经历换个说法，而是根据岗位调整措辞、顺序和侧重点，并保留可追溯的出处。</p>
-<p>这也让「改简历」变成一次有依据的编辑，而不是一次从零开始的生成。</p>
-          </section><section class="prose-section" id="design" aria-labelledby="design-title" data-reveal>
-            <p class="prose-kicker">05</p>
-            <h2 id="design-title">Design</h2>
-            <p>界面用暖纸色、墨黑和一点珊瑚色，尽量像一本可以翻阅的资料册，而不是一个企业后台。对话、资料库、档案、设置四个入口保持稳定。</p>
-<p>我希望它看起来足够安静，让用户把注意力放在内容上，而不是工具本身。</p>
-          </section><section class="prose-section" id="reflection" aria-labelledby="reflection-title" data-reveal>
-            <p class="prose-kicker">06</p>
-            <h2 id="reflection-title">Reflection</h2>
-            <p>这个项目最让我在意的不是检索命中率，而是「信任如何被看见」。当每条回答都带着出处，用户会更愿意把重要的事交给它；当出处不可靠，再流畅的回答也没有意义。</p>
-<p>下一步想补的是跨平台打包、多档案和更细的引用定位。</p>
-          </section>
+              <figure class="prose-figure" data-reveal>
+  <a class="figure-media media" href="../../assets/images/zhiji-extract-1500.webp" data-lightbox data-caption="从简历识别档案：确认后写入个人档案。" data-alt="知己从简历识别个人档案的界面。" style="--lqip:url('data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASocABMAPvFip08ppaOiN/qoATAeCWkAz6AYxW8GAphQLOzR7AAA/u6hHeJRxN+ZiSzGLBBl3rZD3XBlhjJA/cPKQKm5QS6C9ezPN8hYUAA=');background-color:#94938f">
+    <img src="../../assets/images/zhiji-extract-960.webp" srcset="../../assets/images/zhiji-extract-480.webp 480w, ../../assets/images/zhiji-extract-960.webp 960w, ../../assets/images/zhiji-extract-1500.webp 1500w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="635" alt="知己从简历识别个人档案的界面。" loading="lazy" decoding="async" class="">
+  </a>
+  <figcaption>从简历识别档案：确认后写入个人档案。</figcaption>
+</figure>
+              
+              
+            </section>
+
+            <section class="prose-section" id="next" aria-labelledby="next-title" data-reveal>
+              <p class="prose-kicker">06</p>
+              <h2 id="next-title">What I&rsquo;d do next</h2>
+              <p>这个项目最让我在意的不是检索命中率，而是「信任如何被看见」。当每条回答都带着出处，用户会更愿意把重要的事交给它；当出处不可靠，再流畅的回答也没有意义。</p><p>下一步想补的是跨平台打包、多档案和更细的引用定位。</p>
+            </section>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -218,6 +300,7 @@
     <div class="footer-social">
       <a href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer">GitHub</a>
       <a href="mailto:mr_guoqisheng@163.com">Email</a>
+      <a href="../../assets/cv-qisheng-guo.pdf" download>CV</a>
       <a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Email Agent</a>
     </div>
   </div>

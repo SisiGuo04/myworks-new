@@ -82,7 +82,6 @@
     <div class="shell">
       <a class="back-link" href="../../work/">← All work</a>
       <div class="project-title" data-reveal>
-        <span class="project-ghost-index" aria-hidden="true">02</span>
         <p class="eyebrow">02 / Case study · IoT & Embedded / Product & Interface</p>
         <h1>Lab Safety</h1>
         <p class="project-subtitle">A lab that can sense, warn, and act.</p>
@@ -101,38 +100,79 @@
   <section class="project-body">
     <div class="shell">
       <div class="project-layout">
-      <aside class="project-rail" aria-label="Case study contents">
-        <div class="rail-inner">
-          <p class="rail-label">Contents</p>
-          <ol class="rail-list">
-            <li><a class="rail-link" href="#why" data-rail-link="why"><span>01</span>Why</a></li><li><a class="rail-link" href="#architecture" data-rail-link="architecture"><span>02</span>Architecture</a></li><li><a class="rail-link" href="#hardware" data-rail-link="hardware"><span>03</span>Hardware</a></li><li><a class="rail-link" href="#software" data-rail-link="software"><span>04</span>Software</a></li><li><a class="rail-link" href="#testing" data-rail-link="testing"><span>05</span>Testing</a></li><li><a class="rail-link" href="#reflection" data-rail-link="reflection"><span>06</span>Reflection</a></li>
-          </ol>
-          <span class="rail-line" aria-hidden="true"></span>
-        </div>
-      </aside>
-      <div class="project-content">
-        <div class="project-lead-wrap" data-reveal>
-          <p class="project-lead">本科毕业设计。用 STM32 采集温湿度、烟雾、空气质量、明火与人体存在，经 ESP8266 和 OneNET 上云；Spring Boot 负责业务与告警，Vue 与 Android 端负责监控和远程控制。</p>
-          <div class="project-facts"><div class="fact"><span class="fact-value">3</span><span class="fact-label">System layers</span></div><div class="fact"><span class="fact-value">5</span><span class="fact-label">Sensor types</span></div><div class="fact"><span class="fact-value">2</span><span class="fact-label">Client apps</span></div></div>
-        </div>
-        <div class="prose">
-          <section class="prose-section" id="why" aria-labelledby="why-title" data-reveal>
-            <p class="prose-kicker">01</p>
-            <h2 id="why-title">Why</h2>
-            <p>实验室的安全检查通常依赖人：闻得到烟味、看得到明火、记得关门。但气体泄漏、温度异常和忘记关门，往往发生在没人注意的时候。</p>
-<p>这个项目的目标不是做一个漂亮的仪表盘，而是让实验室在异常发生时，能自己感知、自己报警，并把控制权交给远处的人。</p>
-<blockquote><p>从演示到系统，差的不是功能数量，而是异常发生时仍然可解释。</p></blockquote>
-          </section><section class="prose-section" id="architecture" aria-labelledby="architecture-title" data-reveal>
-            <p class="prose-kicker">02</p>
-            <h2 id="architecture-title">Architecture</h2>
-            <p>系统分成三层：门禁终端、主控网关、云端与应用。终端用 STM32F103 和 RC522 读卡，通过 NRF24L01 把开门指令发给网关；网关用 STM32F407 汇聚传感器数据，驱动舵机、继电器、蜂鸣器和 OLED，再通过 ESP8266 以 MQTT 接入 OneNET。</p>
-<p>云端由 OneNET 和自研 Spring Boot 服务组成：前者负责设备连接，后者负责状态同步、异常监测、用户与权限。Vue 管理后台和 Android App 通过 HTTP API 读取数据、下发控制。</p>
-<figure class="prose-figure" data-reveal>
-  <a class="figure-media media" href="../../assets/images/lab-architecture-1383.webp" data-lightbox data-caption="系统总体架构：端、云、管三层。" data-alt="实验室环境安全监测系统总体架构图，包含硬件感知层、云端服务层与应用展示层。" style="--lqip:url('data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADQBQCdASocABgAPwF2sVErJ6SiqA1RYCAJZQATzhmzlks9eWLu3pz/a3yF1AT8N0QAund9LZAAAP72E2k6R1qnsi43AeqsyBRF0u07qjmI7y4b3nb973CTKfsAPqOFTZAIcb0DWmhVuvOaTcoVuI6AzTpwl731QFv83gdiy11P2JzPxZ0Apqy9+liH3VXbD3fEoep7v0Jujqc2Uruj4lZQRoTghHrqvSehhclHzn2BADPHwPSiK5//riKLlgW030YZSIEAAAA=');background-color:#e4e5e6">
-    <img src="../../assets/images/lab-architecture-960.webp" srcset="../../assets/images/lab-architecture-480.webp 480w, ../../assets/images/lab-architecture-960.webp 960w, ../../assets/images/lab-architecture-1383.webp 1383w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="814" alt="实验室环境安全监测系统总体架构图，包含硬件感知层、云端服务层与应用展示层。" loading="lazy" decoding="async" class="">
-  </a>
-  <figcaption>系统总体架构：端、云、管三层。</figcaption>
-</figure>
+        <aside class="project-rail" aria-label="Case study contents">
+          <div class="rail-inner">
+            <p class="rail-label">Contents</p>
+            <ol class="rail-list">
+              <li><a class="rail-link" href="#brief" data-rail-link="brief"><span>01</span>The brief</a></li><li><a class="rail-link" href="#constraints" data-rail-link="constraints"><span>02</span>Constraints</a></li><li><a class="rail-link" href="#system" data-rail-link="system"><span>03</span>System</a></li><li><a class="rail-link" href="#decisions" data-rail-link="decisions"><span>04</span>Three decisions</a></li><li><a class="rail-link" href="#evidence" data-rail-link="evidence"><span>05</span>Evidence</a></li><li><a class="rail-link" href="#next" data-rail-link="next"><span>06</span>What I'd do next</a></li>
+            </ol>
+            <span class="rail-line" aria-hidden="true"></span>
+          </div>
+        </aside>
+
+        <div class="project-content">
+          <div class="project-lead-wrap" data-reveal>
+            <p class="project-lead">本科毕业设计。用 STM32 采集温湿度、烟雾、空气质量、明火与人体存在，经 ESP8266 和 OneNET 上云；Spring Boot 负责业务与告警，Vue 与 Android 端负责监控和远程控制。</p>
+            <div class="project-facts"><div class="fact"><span class="fact-value">3</span><span class="fact-label">System layers</span></div><div class="fact"><span class="fact-value">5</span><span class="fact-label">Sensor types</span></div><div class="fact"><span class="fact-value">2</span><span class="fact-label">Client apps</span></div></div>
+          </div>
+
+          <div class="prose">
+            <section class="prose-section" id="brief" aria-labelledby="brief-title" data-reveal>
+              <p class="prose-kicker">01</p>
+              <h2 id="brief-title">The brief</h2>
+              <p>实验室的安全检查通常依赖人：闻得到烟味、看得到明火、记得关门。但气体泄漏、温度异常和忘记关门，往往发生在没人注意的时候。</p><p>这个项目的目标不是做一个漂亮的仪表盘，而是让实验室在异常发生时，能自己感知、自己报警，并把控制权交给远处的人。</p>
+              <blockquote><p>从演示到系统，差的不是功能数量，而是异常发生时仍然可解释。</p></blockquote>
+            </section>
+
+            <section class="prose-section" id="constraints" aria-labelledby="constraints-title" data-reveal>
+              <p class="prose-kicker">02</p>
+              <h2 id="constraints-title">Constraints</h2>
+              <div class="constraint-grid" data-reveal>
+  <article class="constraint-card">
+    <span class="constraint-n">01</span>
+    <h3>断网也要能用</h3>
+    <p>门禁、报警、OLED 本地菜单不依赖云；网络恢复后再同步。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">02</span>
+    <h3>真实传感器会抖</h3>
+    <p>阈值、延时和异常快照要能解释一次报警为什么发生。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">03</span>
+    <h3>多端必须一致</h3>
+    <p>Web、Android、OLED 对门/报警/数据的状态要能对上。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="system" aria-labelledby="system-title" data-reveal>
+              <p class="prose-kicker">03</p>
+              <h2 id="system-title">System</h2>
+              <p>系统分成三层：门禁终端、主控网关、云端与应用。终端用 STM32F103 和 RC522 读卡，通过 NRF24L01 把开门指令发给网关；网关用 STM32F407 汇聚传感器数据，驱动舵机、继电器、蜂鸣器和 OLED，再通过 ESP8266 以 MQTT 接入 OneNET。</p><p>云端由 OneNET 和自研 Spring Boot 服务组成：前者负责设备连接，后者负责状态同步、异常监测、用户与权限。Vue 管理后台和 Android App 通过 HTTP API 读取数据、下发控制。</p>
+              <div class="system-map" data-reveal>
+  <div class="system-grid">
+    <div class="system-layer">
+      <span class="system-n">01</span>
+      <p class="system-label">Terminal</p>
+      <ul><li>STM32F103</li><li>RC522</li><li>NRF24L01</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">02</span>
+      <p class="system-label">Gateway</p>
+      <ul><li>STM32F407</li><li>Sensors</li><li>OLED / Relay</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">03</span>
+      <p class="system-label">Cloud</p>
+      <ul><li>OneNET</li><li>Spring Boot</li><li>MySQL</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">04</span>
+      <p class="system-label">Clients</p>
+      <ul><li>Vue</li><li>Android</li><li>ECharts</li></ul>
+    </div>
+    
+  </div>
+</div>
 <div class="flow" data-reveal>
   <div class="flow-step">
     <span class="flow-n">01</span>
@@ -152,19 +192,48 @@
     <p>Web / Android 远程控制</p>
   </div>
 </div>
-          </section><section class="prose-section" id="hardware" aria-labelledby="hardware-title" data-reveal>
-            <p class="prose-kicker">03</p>
-            <h2 id="hardware-title">Hardware</h2>
-            <p>网关本地保留了一套不依赖网络的操作：OLED 三页菜单显示温湿度、气体与门禁状态；按键可以切换页面；RFID 刷卡在本地联动门锁；火焰或气体异常时，蜂鸣器与继电器可以独立动作。</p>
-<p>这层本地逻辑很重要——网络断开时，实验室仍然是一个能报警、能开门的系统。</p>
 <figure class="prose-figure" data-reveal>
-  <a class="figure-media media" href="../../assets/images/lab-oled-2214.webp" data-lightbox data-caption="OLED 本地界面：温度、湿度与系统状态。" data-alt="主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。" style="--lqip:url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAwCdASocABAAPwFsrU8rJiQiMAgBYCAJYgCw7AMxvR8xrveQAPwn3fuUmBP16jsDu2h6bo1mupfSXN9/U0ydCNl9RcDhEMUcldwdJO/4oQKgCmH+mNBlY7mqmyrvVI/SBbyh5WBa6V+UEjhSo9ECtcEZWYAA');background-color:#536654">
-    <img src="../../assets/images/lab-oled-1200.webp" srcset="../../assets/images/lab-oled-640.webp 640w, ../../assets/images/lab-oled-1200.webp 1200w, ../../assets/images/lab-oled-1800.webp 1800w, ../../assets/images/lab-oled-2214.webp 2214w" sizes="(max-width: 640px) 92vw, 720px" width="1200" height="674" alt="主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。" loading="lazy" decoding="async" class="">
+  <a class="figure-media media" href="../../assets/images/lab-architecture-1383.webp" data-lightbox data-caption="系统总体架构：端、云、管三层。" data-alt="实验室环境安全监测系统总体架构图，包含硬件感知层、云端服务层与应用展示层。" style="--lqip:url('data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAADQBQCdASocABgAPwF2sVErJ6SiqA1RYCAJZQATzhmzlks9eWLu3pz/a3yF1AT8N0QAund9LZAAAP72E2k6R1qnsi43AeqsyBRF0u07qjmI7y4b3nb973CTKfsAPqOFTZAIcb0DWmhVuvOaTcoVuI6AzTpwl731QFv83gdiy11P2JzPxZ0Apqy9+liH3VXbD3fEoep7v0Jujqc2Uruj4lZQRoTghHrqvSehhclHzn2BADPHwPSiK5//riKLlgW030YZSIEAAAA=');background-color:#e4e5e6">
+    <img src="../../assets/images/lab-architecture-960.webp" srcset="../../assets/images/lab-architecture-480.webp 480w, ../../assets/images/lab-architecture-960.webp 960w, ../../assets/images/lab-architecture-1383.webp 1383w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="814" alt="实验室环境安全监测系统总体架构图，包含硬件感知层、云端服务层与应用展示层。" loading="lazy" decoding="async" class="">
   </a>
-  <figcaption>OLED 本地界面：温度、湿度与系统状态。</figcaption>
+  <figcaption>系统总体架构：端、云、管三层。</figcaption>
 </figure>
-<div class="prose-grid" data-reveal>
+            </section>
+
+            <section class="prose-section" id="decisions" aria-labelledby="decisions-title" data-reveal>
+              <p class="prose-kicker">04</p>
+              <h2 id="decisions-title">Three decisions</h2>
+              <div class="decision-grid" data-reveal>
+  <article class="decision-card">
+    <span class="decision-n">01</span>
+    <h3>本地控制优先</h3>
+    <p>门禁、报警、继电器都能在网关本地动作；云端只做远程控制和可视化。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>少一点云依赖，多一套需要维护的本地逻辑。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">02</span>
+    <h3>异常存快照，不只存告警</h3>
+    <p>异常时把温度、湿度、气体、火焰、人体状态一起写进 abnormal_data。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>数据更重，但排查时能看到现场。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">03</span>
+    <h3>多端状态用同一套语义</h3>
+    <p>门、报警、在线状态由后端统一映射，Web / Android 不各自猜。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>接口更厚，但三端不会各说各话。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="evidence" aria-labelledby="evidence-title" data-reveal>
+              <p class="prose-kicker">05</p>
+              <h2 id="evidence-title">Evidence</h2>
+              <p>后端用 Spring Boot + MySQL，定时任务每 10 秒检查一次设备状态；异常时把完整环境快照写入 abnormal_data。JWT 负责登录态，MyBatis 负责数据访问，接口支持按设备名称过滤历史数据。</p><p>前端用 Vue + ECharts 展示趋势，Android 端用 MPAndroidChart 展示最近 60 条数据；异常页固定横屏，用表格展示时间、设备与各项指标。</p>
+              <div class="prose-grid" data-reveal>
   <figure class="prose-grid-item">
+    <a class="figure-media media" href="../../assets/images/lab-oled-2214.webp" data-lightbox data-caption="OLED 本地界面：温度、湿度与系统状态。" data-alt="主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。" style="--lqip:url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACQAwCdASocABAAPwFsrU8rJiQiMAgBYCAJYgCw7AMxvR8xrveQAPwn3fuUmBP16jsDu2h6bo1mupfSXN9/U0ydCNl9RcDhEMUcldwdJO/4oQKgCmH+mNBlY7mqmyrvVI/SBbyh5WBa6V+UEjhSo9ECtcEZWYAA');background-color:#536654">
+      <img src="../../assets/images/lab-oled-1200.webp" srcset="../../assets/images/lab-oled-640.webp 640w, ../../assets/images/lab-oled-1200.webp 1200w, ../../assets/images/lab-oled-1800.webp 1800w, ../../assets/images/lab-oled-2214.webp 2214w" sizes="(max-width: 640px) 92vw, 460px" width="1200" height="674" alt="主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。" loading="lazy" decoding="async" class="">
+    </a>
+    <figcaption>OLED 本地界面：温度、湿度与系统状态。</figcaption>
+  </figure><figure class="prose-grid-item">
     <a class="figure-media media" href="../../assets/images/lab-sensors-1773.webp" data-lightbox data-caption="传感器与主控板：DHT11、MQ-2、MQ-135、火焰与人体存在。" data-alt="主控板与传感器模块，包括烟雾、空气质量与人体存在传感器。" style="--lqip:url('data:image/webp;base64,UklGRvYAAABXRUJQVlA4IOoAAABQBgCdASocAB4APv1opk8rJiMiMAwBYB+JbACdMzAnLZlmJzV4/eW95S3N3RcI4sSrliHZK1C2tm1G8AD3N5AMXlqOjcPc9DgooKgXnzIm2WYBs7/HU4GLCWhnIG9aFbYyFwbzJ6pnsVN0qP+Ag2FIdQ7rGbfYHv56+HIp/tUF8o57b3kbZCv1ftIYg8kZ+7VLghGi4wmqdDYf2LPxflV6iqq/XfhZzNMunX2XhCRT4cuMik1JCwyen9BjcgO76yviOIdODcFCdoT4GofBEzujehnScYYlTmI2EB8LvKbTQlkUlXwXkMBl4AA=');background-color:#6a5048">
       <img src="../../assets/images/lab-sensors-1200.webp" srcset="../../assets/images/lab-sensors-640.webp 640w, ../../assets/images/lab-sensors-1200.webp 1200w, ../../assets/images/lab-sensors-1773.webp 1773w" sizes="(max-width: 640px) 92vw, 460px" width="1200" height="1264" alt="主控板与传感器模块，包括烟雾、空气质量与人体存在传感器。" loading="lazy" decoding="async" class="">
     </a>
@@ -176,30 +245,24 @@
     <figcaption>RFID 门禁与舵机：刷卡后在本地联动开门。</figcaption>
   </figure>
 </div>
-          </section><section class="prose-section" id="software" aria-labelledby="software-title" data-reveal>
-            <p class="prose-kicker">04</p>
-            <h2 id="software-title">Software</h2>
-            <p>后端用 Spring Boot + MySQL，定时任务每 10 秒检查一次设备状态；异常时把完整的环境快照写入 abnormal_data，而不是只留一条告警。JWT 负责登录态，MyBatis 负责数据访问，接口支持按设备名称过滤历史数据。</p>
-<p>前端用 Vue + ECharts 展示趋势，Android 端用 MPAndroidChart 展示最近 60 条数据；异常页固定横屏，用表格展示时间、设备与各项指标。</p>
-<figure class="prose-figure" data-reveal>
+              <figure class="prose-figure" data-reveal>
   <a class="figure-media media" href="../../assets/images/lab-dashboard-2559.webp" data-lightbox data-caption="Web 管理后台：温湿度、空气质量与可燃气体趋势。" data-alt="Web 管理后台的数据可视化页面，展示温度、湿度、空气质量与可燃气体趋势。" style="--lqip:url('data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAwAwCdASocABAAPwFsrU8rJiQiMAgBYCAJZwAAetDtgY8AAP7v9+vbtQaP4LW8U9/IQg4QsaSYGNQgUgYCd9OV4twAAA==');background-color:#f6f5f7">
     <img src="../../assets/images/lab-dashboard-1200.webp" srcset="../../assets/images/lab-dashboard-640.webp 640w, ../../assets/images/lab-dashboard-1200.webp 1200w, ../../assets/images/lab-dashboard-2000.webp 2000w, ../../assets/images/lab-dashboard-2559.webp 2559w" sizes="(max-width: 640px) 92vw, 720px" width="1200" height="669" alt="Web 管理后台的数据可视化页面，展示温度、湿度、空气质量与可燃气体趋势。" loading="lazy" decoding="async" class="">
   </a>
   <figcaption>Web 管理后台：温湿度、空气质量与可燃气体趋势。</figcaption>
 </figure>
-          </section><section class="prose-section" id="testing" aria-labelledby="testing-title" data-reveal>
-            <p class="prose-kicker">05</p>
-            <h2 id="testing-title">Testing</h2>
-            <p>测试不是只看页面能不能打开。我们用真实传感器触发火焰、烟雾和门禁状态，检查 OLED、蜂鸣器、继电器、Web 曲线和 App 列表是否同步；也检查断网、重启和连续运行后的状态恢复。</p>
-<p>系统还加了连续运行一小时自动软重启的保护，避免长期运行后的内存泄漏或死机。对嵌入式系统来说，这些「不性感」的细节，决定了它能不能真的放在实验室里。</p>
-          </section><section class="prose-section" id="reflection" aria-labelledby="reflection-title" data-reveal>
-            <p class="prose-kicker">06</p>
-            <h2 id="reflection-title">Reflection</h2>
-            <p>这个项目让我第一次完整地走完「硬件—云—端」的链路。最耗时的不是写页面，而是让不同设备对同一件事达成一致：门到底是开还是关，报警到底有没有解除，数据到底是不是最新的。</p>
-<p>如果再做一版，我会把设备状态机、离线缓存和告警分级做得更细，也会把部署和校时这些「不性感」的部分前置。</p>
-          </section>
+              <p class="prose-subhead">测试过的路径</p>
+<ul class="prose-list"><li>用真实传感器触发火焰、烟雾与门禁状态，检查 OLED、蜂鸣器、继电器是否同步。</li><li>检查 Web 曲线与 Android 列表是否看到同一条异常记录。</li><li>断网、重启后检查本地报警与状态恢复。</li><li>连续运行一小时自动软重启，避免长期运行后的内存泄漏或死机。</li></ul>
+              
+            </section>
+
+            <section class="prose-section" id="next" aria-labelledby="next-title" data-reveal>
+              <p class="prose-kicker">06</p>
+              <h2 id="next-title">What I&rsquo;d do next</h2>
+              <p>这个项目让我第一次完整地走完「硬件—云—端」的链路。最耗时的不是写页面，而是让不同设备对同一件事达成一致：门到底是开还是关，报警到底有没有解除，数据到底是不是最新的。</p><p>如果再做一版，我会把设备状态机、离线缓存和告警分级做得更细，也会把部署和校时这些「不性感」的部分前置。</p>
+            </section>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -233,6 +296,7 @@
     <div class="footer-social">
       <a href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer">GitHub</a>
       <a href="mailto:mr_guoqisheng@163.com">Email</a>
+      <a href="../../assets/cv-qisheng-guo.pdf" download>CV</a>
       <a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Email Agent</a>
     </div>
   </div>

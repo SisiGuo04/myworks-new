@@ -223,25 +223,26 @@
 
   /* ---------- Case study contents rail ---------- */
   const railLinks = Array.from(document.querySelectorAll("[data-rail-link]"));
-  if (railLinks.length && "IntersectionObserver" in window) {
+  if (railLinks.length) {
     const railSections = railLinks
       .map((link) => document.getElementById(link.dataset.railLink))
       .filter(Boolean);
 
-    const railObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.id;
-          railLinks.forEach((link) => {
-            link.classList.toggle("is-active", link.dataset.railLink === id);
-          });
-        });
-      },
-      { rootMargin: "-18% 0px -62% 0px", threshold: 0 },
-    );
+    const setRailActive = () => {
+      if (!railSections.length) return;
+      const marker = window.scrollY + 180;
+      let active = railSections[0].id;
+      railSections.forEach((section) => {
+        if (section.offsetTop <= marker) active = section.id;
+      });
+      railLinks.forEach((link) => {
+        link.classList.toggle("is-active", link.dataset.railLink === active);
+      });
+    };
 
-    railSections.forEach((section) => railObserver.observe(section));
+    setRailActive();
+    window.addEventListener("scroll", setRailActive, { passive: true });
+    window.addEventListener("resize", setRailActive);
   }
 
   /* ---------- Lightbox ---------- */

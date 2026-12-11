@@ -82,7 +82,6 @@
     <div class="shell">
       <a class="back-link" href="../../work/">← All work</a>
       <div class="project-title" data-reveal>
-        <span class="project-ghost-index" aria-hidden="true">03</span>
         <p class="eyebrow">03 / Case study · Product & Interface / AI & Agents</p>
         <h1>Shici</h1>
         <p class="project-subtitle">拾词 — a quieter way to learn 18,424 words.</p>
@@ -101,38 +100,79 @@
   <section class="project-body">
     <div class="shell">
       <div class="project-layout">
-      <aside class="project-rail" aria-label="Case study contents">
-        <div class="rail-inner">
-          <p class="rail-label">Contents</p>
-          <ol class="rail-list">
-            <li><a class="rail-link" href="#idea" data-rail-link="idea"><span>01</span>The idea</a></li><li><a class="rail-link" href="#loop" data-rail-link="loop"><span>02</span>The learning loop</a></li><li><a class="rail-link" href="#content" data-rail-link="content"><span>03</span>Content operations</a></li><li><a class="rail-link" href="#platforms" data-rail-link="platforms"><span>04</span>Multi-platform</a></li><li><a class="rail-link" href="#design" data-rail-link="design"><span>05</span>Design</a></li><li><a class="rail-link" href="#reflection" data-rail-link="reflection"><span>06</span>Reflection</a></li>
-          </ol>
-          <span class="rail-line" aria-hidden="true"></span>
-        </div>
-      </aside>
-      <div class="project-content">
-        <div class="project-lead-wrap" data-reveal>
-          <p class="project-lead">拾词把词汇学习拆成四件事：词卡、默写、听写、句子填词。四套词库、间隔复习、错题本、学习统计，以及一条从导入到审核发布的词库工作流。</p>
-          <div class="project-facts"><div class="fact"><span class="fact-value">18,424</span><span class="fact-label">Dictionary entries</span></div><div class="fact"><span class="fact-value">9,068</span><span class="fact-label">Unique words</span></div><div class="fact"><span class="fact-value">4</span><span class="fact-label">Practice modes</span></div></div>
-        </div>
-        <div class="prose">
-          <section class="prose-section" id="idea" aria-labelledby="idea-title" data-reveal>
-            <p class="prose-kicker">01</p>
-            <h2 id="idea-title">The idea</h2>
-            <p>大多数背单词产品都在追求更强的刺激：连续打卡、排行榜、即时反馈。拾词想反过来，做一个安静的、可以每天来十分钟的地方。</p>
-<p>词卡不判分，只负责「认识 / 还不熟」；真正的检验放在四种默写里。错题进入错题本，间隔复习决定下一次出现的时间。学习被拆成很小的动作，但不被拆碎。</p>
-<blockquote><p>设计的目标不是「好看」，而是让人愿意在晚上十点再打开一次。</p></blockquote>
-          </section><section class="prose-section" id="loop" aria-labelledby="loop-title" data-reveal>
-            <p class="prose-kicker">02</p>
-            <h2 id="loop-title">The learning loop</h2>
-            <p>学习循环很短：选词库 → 看词卡 → 做练习 → 复习错题 → 看统计。每一环都保留轻量反馈，但不把学习变成一场游戏。</p>
-<p>四种练习分别覆盖不同的提取路径：汉译英、英译汉、听音拼写、句子填词。AI 造句只在填词题需要新语境时介入，未配置模型时自动回退到内置例句。</p>
-<figure class="prose-figure" data-reveal>
-  <a class="figure-media media" href="../../assets/images/shici-learn-1440.webp" data-lightbox data-caption="学习台：选择词库、练习方式与每日目标。" data-alt="拾词学习台，展示词库选择、练习方式与快速开始。" style="--lqip:url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASocABIAPvVkrE8qpaSiMAwBUB6JZQC90B6Dof3tRpl4iV6iwAD+26Izqw9Q2GzHtVX5VnxWs4tzp+yHY+vAqa+z11ZE8oieQt5qOXI7pf18Fe7wRR8eEEFXLeG2+ipx3A91XsPO2zMcXHlnvFwS25AA');background-color:#b9c0b5">
-    <img src="../../assets/images/shici-learn-960.webp" srcset="../../assets/images/shici-learn-480.webp 480w, ../../assets/images/shici-learn-960.webp 960w, ../../assets/images/shici-learn-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="600" alt="拾词学习台，展示词库选择、练习方式与快速开始。" loading="lazy" decoding="async" class="">
-  </a>
-  <figcaption>学习台：选择词库、练习方式与每日目标。</figcaption>
-</figure>
+        <aside class="project-rail" aria-label="Case study contents">
+          <div class="rail-inner">
+            <p class="rail-label">Contents</p>
+            <ol class="rail-list">
+              <li><a class="rail-link" href="#brief" data-rail-link="brief"><span>01</span>The brief</a></li><li><a class="rail-link" href="#constraints" data-rail-link="constraints"><span>02</span>Constraints</a></li><li><a class="rail-link" href="#system" data-rail-link="system"><span>03</span>System</a></li><li><a class="rail-link" href="#decisions" data-rail-link="decisions"><span>04</span>Three decisions</a></li><li><a class="rail-link" href="#evidence" data-rail-link="evidence"><span>05</span>Evidence</a></li><li><a class="rail-link" href="#next" data-rail-link="next"><span>06</span>What I'd do next</a></li>
+            </ol>
+            <span class="rail-line" aria-hidden="true"></span>
+          </div>
+        </aside>
+
+        <div class="project-content">
+          <div class="project-lead-wrap" data-reveal>
+            <p class="project-lead">拾词把词汇学习拆成四件事：词卡、默写、听写、句子填词。四套词库、间隔复习、错题本、学习统计，以及一条从导入到审核发布的词库工作流。</p>
+            <div class="project-facts"><div class="fact"><span class="fact-value">18,424</span><span class="fact-label">Dictionary entries</span></div><div class="fact"><span class="fact-value">9,068</span><span class="fact-label">Unique words</span></div><div class="fact"><span class="fact-value">4</span><span class="fact-label">Practice modes</span></div></div>
+          </div>
+
+          <div class="prose">
+            <section class="prose-section" id="brief" aria-labelledby="brief-title" data-reveal>
+              <p class="prose-kicker">01</p>
+              <h2 id="brief-title">The brief</h2>
+              <p>大多数背单词产品都在追求更强的刺激：连续打卡、排行榜、即时反馈。拾词想反过来，做一个安静的、可以每天来十分钟的地方。</p><p>词卡不判分，只负责「认识 / 还不熟」；真正的检验放在四种默写里。错题进入错题本，间隔复习决定下一次出现的时间。</p>
+              <blockquote><p>设计的目标不是「好看」，而是让人愿意在晚上十点再打开一次。</p></blockquote>
+            </section>
+
+            <section class="prose-section" id="constraints" aria-labelledby="constraints-title" data-reveal>
+              <p class="prose-kicker">02</p>
+              <h2 id="constraints-title">Constraints</h2>
+              <div class="constraint-grid" data-reveal>
+  <article class="constraint-card">
+    <span class="constraint-n">01</span>
+    <h3>内容要可信</h3>
+    <p>18,424 个词条，释义、音标、例句和重复判断都会影响学习者的信任。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">02</span>
+    <h3>四个平台</h3>
+    <p>Web、Electron、Android、iOS 共享账号、学习记录和词库版本。</p>
+  </article><article class="constraint-card">
+    <span class="constraint-n">03</span>
+    <h3>不能变成考试系统</h3>
+    <p>反馈要轻，节奏要安静，学习不能被拆碎。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="system" aria-labelledby="system-title" data-reveal>
+              <p class="prose-kicker">03</p>
+              <h2 id="system-title">System</h2>
+              <p>学习循环很短：选词库 → 看词卡 → 做练习 → 复习错题 → 看统计。每一环都保留轻量反馈，但不把学习变成一场游戏。</p><p>前端 React + TypeScript + Vite；后端 Node / Express + node:sqlite；桌面端 Electron，移动端 Capacitor。词库首次下载后缓存在本机，发布新版本时只同步差异。</p>
+              <div class="system-map" data-reveal>
+  <div class="system-grid">
+    <div class="system-layer">
+      <span class="system-n">01</span>
+      <p class="system-label">Client</p>
+      <ul><li>React</li><li>Electron</li><li>Capacitor</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">02</span>
+      <p class="system-label">API</p>
+      <ul><li>Express</li><li>Auth</li><li>SSE</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">03</span>
+      <p class="system-label">Data</p>
+      <ul><li>node:sqlite</li><li>Cache</li><li>Stats</li></ul>
+    </div>
+    <span class="system-arrow" aria-hidden="true">→</span><div class="system-layer">
+      <span class="system-n">04</span>
+      <p class="system-label">Content</p>
+      <ul><li>Import</li><li>Review</li><li>Publish</li></ul>
+    </div>
+    
+  </div>
+</div>
 <div class="flow" data-reveal>
   <div class="flow-step">
     <span class="flow-n">01</span>
@@ -158,23 +198,36 @@
   </a>
   <figcaption>学习统计：每日目标、连续学习、正确率与 90 天热力图。</figcaption>
 </figure>
-          </section><section class="prose-section" id="content" aria-labelledby="content-title" data-reveal>
-            <p class="prose-kicker">03</p>
-            <h2 id="content-title">Content operations</h2>
-            <p>词库不是写死在代码里的。管理员可以导入 JSON、创建草稿、提交审核、发布上线；发布前不影响线上词库，支持合并与覆盖两种方式，并保留审计记录。普通用户也可以投稿，但同样要走审核。</p>
-<p>四套词库共 18,424 个词条，去重后 9,068 个；每个词条保留释义、音标和例句。这套流程让词库可以被持续维护，而不是一次性导入后逐渐失真。对一个学习产品来说，内容的可信度和界面同样重要。</p>
-<figure class="prose-figure" data-reveal>
-  <a class="figure-media media" href="../../assets/images/shici-library-1440.webp" data-lightbox data-caption="词库：四套内置词库与学习进度。" data-alt="拾词词库页面，展示四套内置词库与学习进度。" style="--lqip:url('data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASocABIAPwF4s1QrJySjKAgBYCAJZwDA3A9i7/JG4PURWEPW87WNRgAA/tucuRHnRsYpeab8+g9AcXA61GgmsNegaEp4x5c4a3o3B3LRB36Cyp47ny2GTcYlc1ij6Y+jv8N8ybAtNc75KHUdcQQbZCfJEJI7uZyxJILAYUZ8cULETrH/8rQAAAAA');background-color:#cfd2c7">
-    <img src="../../assets/images/shici-library-960.webp" srcset="../../assets/images/shici-library-480.webp 480w, ../../assets/images/shici-library-960.webp 960w, ../../assets/images/shici-library-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="600" alt="拾词词库页面，展示四套内置词库与学习进度。" loading="lazy" decoding="async" class="">
-  </a>
-  <figcaption>词库：四套内置词库与学习进度。</figcaption>
-</figure>
-          </section><section class="prose-section" id="platforms" aria-labelledby="platforms-title" data-reveal>
-            <p class="prose-kicker">04</p>
-            <h2 id="platforms-title">Multi-platform</h2>
-            <p>Web 是主界面，Electron 提供 macOS / Windows 桌面壳，Capacitor 生成 Android / iOS 容器。账号、学习记录和词库版本跟随用户同步；词库首次下载后缓存在本机，发布新版本时只同步差异。</p>
-<p>界面在桌面端用侧边栏，移动端用底部导航；不是把桌面布局简单压窄，而是重新安排入口。</p>
-<div class="prose-grid" data-reveal>
+            </section>
+
+            <section class="prose-section" id="decisions" aria-labelledby="decisions-title" data-reveal>
+              <p class="prose-kicker">04</p>
+              <h2 id="decisions-title">Three decisions</h2>
+              <div class="decision-grid" data-reveal>
+  <article class="decision-card">
+    <span class="decision-n">01</span>
+    <h3>词卡不判分</h3>
+    <p>词卡只负责认识 / 还不熟，真正的检验放在四种默写里。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>少一点即时刺激，多一点可持续。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">02</span>
+    <h3>四种提取路径</h3>
+    <p>汉译英、英译汉、听音拼写、句子填词覆盖不同回忆方式。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>内容更多，但练习不会变成单一选择。</p>
+  </article><article class="decision-card">
+    <span class="decision-n">03</span>
+    <h3>词库走审核发布流</h3>
+    <p>导入 → 草稿 → 审核 → 发布，支持合并 / 覆盖和审计记录。</p>
+    <p class="decision-tradeoff"><span>Trade-off</span>上线更慢，但内容不会悄悄失真。</p>
+  </article>
+</div>
+            </section>
+
+            <section class="prose-section" id="evidence" aria-labelledby="evidence-title" data-reveal>
+              <p class="prose-kicker">05</p>
+              <h2 id="evidence-title">Evidence</h2>
+              <p>词库不是写死在代码里的。管理员可以导入 JSON、创建草稿、提交审核、发布上线；发布前不影响线上词库，支持合并与覆盖两种方式，并保留审计记录。</p><p>四套词库共 18,424 个词条，去重后 9,068 个；每个词条保留释义、音标和例句。</p>
+              <div class="prose-grid" data-reveal>
   <figure class="prose-grid-item">
     <a class="figure-media media" href="../../assets/images/shici-mobile-390.webp" data-lightbox data-caption="移动端：底部导航与今日任务。" data-alt="拾词移动端学习首页。" style="--lqip:url('data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAAAQBgCdASocAD0APvFgqU8ppaQiN/qoATAeCWMAyFwewyDNsXf6Ol6ePTWiuSAgEBrQQrvzfWx3soAA/rZ5qRc5sqXO9CCOT2RvexMv6wQMvXzkS9JMCwwfHnyEXkLVP7MUlUFjitnL5q/EZyDFahD3ozlsnBMU6ArFyQ+NM6RJiLw+3SCylMED5529f50pMvv46zktpaFm3G2O/KZtHwDJvgX+VHNzCWm8AmnEtUeuksuYjrrRq0kTZvf9oZRy1EJGEFC6p4k/GXzTmzJCCQD/3OgAAA==');background-color:#c1c6bb">
       <img src="../../assets/images/shici-mobile-390.webp" srcset="../../assets/images/shici-mobile-390.webp 390w" sizes="(max-width: 640px) 92vw, 460px" width="390" height="844" alt="拾词移动端学习首页。" loading="lazy" decoding="async" class="">
@@ -197,19 +250,23 @@
     <figcaption>测试中心：选择词库、测试方式与题量。</figcaption>
   </figure>
 </div>
-          </section><section class="prose-section" id="design" aria-labelledby="design-title" data-reveal>
-            <p class="prose-kicker">05</p>
-            <h2 id="design-title">Design</h2>
-            <p>视觉上用了暖纸色、深绿和一点荧光黄绿。标题用 Fraunces 的衬线感，正文用 Manrope / Noto Sans SC，尽量让学习界面不像一个考试系统。</p>
-<p>我更在意的是节奏：什么时候给反馈，什么时候保持安静，什么时候让用户自己决定要不要继续。</p>
-          </section><section class="prose-section" id="reflection" aria-labelledby="reflection-title" data-reveal>
-            <p class="prose-kicker">06</p>
-            <h2 id="reflection-title">Reflection</h2>
-            <p>这个项目让我意识到，内容产品的难点往往不在前端，而在内容的可信度和维护流程。一个词条的解释、例句、音标和重复判断，都会影响学习者的信任。</p>
-<p>下一步想补的是更细的学习诊断，以及让词库审核流程更适合多人协作。</p>
-          </section>
+              <figure class="prose-figure" data-reveal>
+  <a class="figure-media media" href="../../assets/images/shici-library-1440.webp" data-lightbox data-caption="词库：四套内置词库与学习进度。" data-alt="拾词词库页面，展示四套内置词库与学习进度。" style="--lqip:url('data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACQBACdASocABIAPwF4s1QrJySjKAgBYCAJZwDA3A9i7/JG4PURWEPW87WNRgAA/tucuRHnRsYpeab8+g9AcXA61GgmsNegaEp4x5c4a3o3B3LRB36Cyp47ny2GTcYlc1ij6Y+jv8N8ybAtNc75KHUdcQQbZCfJEJI7uZyxJILAYUZ8cULETrH/8rQAAAAA');background-color:#cfd2c7">
+    <img src="../../assets/images/shici-library-960.webp" srcset="../../assets/images/shici-library-480.webp 480w, ../../assets/images/shici-library-960.webp 960w, ../../assets/images/shici-library-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="600" alt="拾词词库页面，展示四套内置词库与学习进度。" loading="lazy" decoding="async" class="">
+  </a>
+  <figcaption>词库：四套内置词库与学习进度。</figcaption>
+</figure>
+              
+              
+            </section>
+
+            <section class="prose-section" id="next" aria-labelledby="next-title" data-reveal>
+              <p class="prose-kicker">06</p>
+              <h2 id="next-title">What I&rsquo;d do next</h2>
+              <p>这个项目让我意识到，内容产品的难点往往不在前端，而在内容的可信度和维护流程。一个词条的解释、例句、音标和重复判断，都会影响学习者的信任。</p><p>下一步想补的是更细的学习诊断，以及让词库审核流程更适合多人协作。</p>
+            </section>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </section>
@@ -243,6 +300,7 @@
     <div class="footer-social">
       <a href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer">GitHub</a>
       <a href="mailto:mr_guoqisheng@163.com">Email</a>
+      <a href="../../assets/cv-qisheng-guo.pdf" download>CV</a>
       <a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Email Agent</a>
     </div>
   </div>

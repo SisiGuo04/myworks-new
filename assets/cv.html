@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Qisheng Guo — CV</title>
+<style>
+@font-face{font-family:"Inter Tight";src:url("fonts/inter-tight.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url("fonts/source-serif.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("fonts/noto-serif-sc-subset.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("fonts/noto-sans-sc-subset.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#1a1a1a;--muted:#5e5a53;--soft:#6e6a62;--terra:#c96f4a;--line:rgba(26,26,26,.14)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--ink)}
+body{font-family:"Source Serif 4","Noto Serif SC","Songti SC",serif;font-size:9.3pt;line-height:1.48;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;min-height:297mm;padding:12mm 15mm 9mm;margin:0 auto;background:#fff}
+.header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.name{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:27pt;font-weight:500;letter-spacing:-.03em;line-height:1}
+.name span{display:block;font-family:"Noto Serif SC","Songti SC",serif;font-size:10pt;letter-spacing:.18em;color:var(--soft);margin-top:5px}
+.role{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:8.5pt;letter-spacing:.13em;text-transform:uppercase;color:var(--terra);margin-top:6px}
+.contact{text-align:right;font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:8pt;line-height:1.7;color:var(--muted)}
+.contact a{color:var(--ink);text-decoration:none}
+.intro{display:grid;grid-template-columns:1fr 2.1fr;gap:16px;margin-top:12px}
+.label{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:7.2pt;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.intro p{margin:0;font-size:9.8pt;line-height:1.62;color:var(--ink)}
+.section{display:grid;grid-template-columns:1fr 2.1fr;gap:16px;border-top:1px solid var(--line);padding:10px 0 0;margin-top:11px}
+.section h2{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:7.2pt;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0;padding-top:2px}
+.section .body{min-width:0}
+.item{margin-bottom:7px}
+.item:last-child{margin-bottom:0}
+.item-head{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
+.item-title{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:10pt;font-weight:500;line-height:1.35}
+.item-date{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:7.6pt;letter-spacing:.03em;color:var(--soft);white-space:nowrap}
+.item-sub{font-size:9pt;color:var(--muted);margin-top:1px}
+.item p{margin:2px 0 0;font-size:9pt;line-height:1.55;color:var(--muted)}
+.project{display:grid;grid-template-columns:1.1fr 2fr;gap:12px;border-top:1px solid rgba(26,26,26,.08);padding:5px 0}
+.project:first-child{border-top:0;padding-top:0}
+.project h3{font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:9.4pt;font-weight:500;margin:0;line-height:1.35}
+.project p{margin:0;font-size:8.8pt;line-height:1.5;color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:5px;margin-top:0}
+.skill{border:1px solid var(--line);border-radius:999px;padding:2px 7px;font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:7.4pt;line-height:1.35;color:var(--ink)}
+.awards{list-style:none;margin:0;padding:0}
+.awards li{position:relative;padding-left:11px;font-size:8.8pt;line-height:1.55;color:var(--muted);margin-bottom:2px}
+.awards li:before{content:"—";position:absolute;left:0;color:var(--terra)}
+.footer{margin-top:16px;border-top:1px solid var(--ink);padding-top:6px;display:flex;justify-content:space-between;font-family:"Inter Tight","Noto Sans SC",sans-serif;font-size:7pt;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+@page{size:A4;margin:0}
+@media print{.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div>
+      <div class="name">Qisheng Guo<span>郭其晟</span></div>
+      <div class="role">AI Agent Developer &amp; IoT Engineer</div>
+    </div>
+    <div class="contact">
+      <a href="mailto:mr_guoqisheng@163.com">mr_guoqisheng@163.com</a><br>
+      <a href="https://github.com/SisiGuo04">github.com/SisiGuo04</a><br>
+      <a href="https://sisiguo04.github.io/myworks-new/">sisiguo04.github.io/myworks-new</a><br>
+      Hong Kong / Dalian
+    </div>
+  </header>
+
+  <div class="intro">
+    <div class="label">Profile</div>
+    <p>AI Agent developer and IoT engineer, currently studying AI &amp; Digital Media at Hong Kong Baptist University. I build end-to-end AI products — from LangGraph workflows and tool calling to interfaces that people can actually trust — and connected systems that keep working when the network drops.</p>
+  </div>
+
+  <section class="section">
+    <h2>Education</h2>
+    <div class="body">
+      <div class="item">
+        <div class="item-head"><span class="item-title">Hong Kong Baptist University</span><span class="item-date">2026.09 — 2027.07</span></div>
+        <div class="item-sub">M.A. in AI &amp; Digital Media</div>
+        <p>LLM applications, agent workflows, multimodal generative AI, image processing.</p>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="item-title">Dalian Institute of Science and Technology</span><span class="item-date">2022.09 — 2026.06</span></div>
+        <div class="item-sub">B.Eng. in IoT Engineering</div>
+        <p>GPA 3.93 / 5.0 · ranked 1 / 73 · class monitor · 2026 Liaoning Outstanding Graduate.</p>
+        <p>16th Blue Bridge Cup IoT Provincial First Prize / National Excellence Award · 9th–10th National Youth Science Popularization Innovation Competition, Liaoning First Prize.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Experience</h2>
+    <div class="body">
+      <div class="item">
+        <div class="item-head"><span class="item-title">Neusoft / Dalian Neusoft ZhiXing — Software Engineer Intern</span><span class="item-date">2026.03 — 2026.06</span></div>
+        <div class="item-sub">Intelligent Cockpit Business Center</div>
+        <p>Android head-unit hotspot module development; ADB debugging, log analysis, defect fixing and feature optimization.</p>
+      </div>
+      <div class="item">
+        <div class="item-head"><span class="item-title">Independent Projects — AI Agents &amp; Connected Systems</span><span class="item-date">2024 — now</span></div>
+        <div class="item-sub">Product design, frontend, backend, embedded</div>
+        <p>Designed and shipped Email Agent, Shici, Zhiji and a three-layer lab safety monitoring system; write about the process on WeChat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Selected Projects</h2>
+    <div class="body">
+      <div class="project"><h3>Email Agent</h3><p>Live AI email assistant. LangGraph + 16 tools, hybrid extraction, SSE, human-in-the-loop send gate, v2.3 pre-send checks.</p></div>
+      <div class="project"><h3>Lab Safety</h3><p>STM32F103/F407 + ESP8266 + OneNET + Spring Boot + Vue + Android. Local alarm/door control, cloud sync, anomaly snapshots.</p></div>
+      <div class="project"><h3>Shici</h3><p>18,424-entry English vocabulary platform. Four practice modes, spaced repetition, content review/publish pipeline, Web/Electron/Android/iOS.</p></div>
+      <div class="project"><h3>Zhiji</h3><p>Local-first career agent. Hybrid vector + BM25 retrieval, citations, macOS Vision OCR, resume tailoring from real evidence.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Skills</h2>
+    <div class="body">
+      <div class="skills">
+        <span class="skill">Python</span><span class="skill">FastAPI</span><span class="skill">LangChain</span><span class="skill">LangGraph</span><span class="skill">Pydantic</span><span class="skill">RAG</span><span class="skill">SSE</span><span class="skill">React</span><span class="skill">TypeScript</span><span class="skill">Vue</span><span class="skill">Node.js</span><span class="skill">SQLite</span><span class="skill">PostgreSQL</span><span class="skill">Docker</span><span class="skill">Linux</span><span class="skill">Git</span><span class="skill">STM32</span><span class="skill">C / C++</span><span class="skill">ESP8266</span><span class="skill">MQTT</span><span class="skill">OneNET</span><span class="skill">Android</span>
+      </div>
+    </div>
+  </section>
+
+
+
+</div>
+</body>
+</html>
