@@ -1,108 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>郭思思 - 个人作品展示</title>
-    <meta name="description" content="郭思思的个人作品展示网站，物联网工程专业学生，展示Java、Web开发、物联网等技术项目">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="https://myworks.guosisi.top/images/logo.ico" type="image/ico">
-    <link rel="alternate icon" href="logo.ico" type="image/ico">
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qisheng Guo — AI Agent Developer & IoT Engineer</title>
+  <meta name="description" content="Qisheng Guo — AI Agent developer and IoT engineer. Selected work across LLM agents, connected systems and product interfaces.">
+  <meta name="author" content="Qisheng Guo">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="canonical" href="https://myworks.guosisi.top/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Qisheng Guo — Portfolio 2026">
+  <meta property="og:title" content="Qisheng Guo — AI Agent Developer & IoT Engineer">
+  <meta property="og:description" content="Qisheng Guo — AI Agent developer and IoT engineer. Selected work across LLM agents, connected systems and product interfaces.">
+  <meta property="og:url" content="https://myworks.guosisi.top/">
+  <meta property="og:image" content="https://myworks.guosisi.top/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qisheng Guo — AI agents and connected systems.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Qisheng Guo — AI Agent Developer & IoT Engineer">
+  <meta name="twitter:description" content="Qisheng Guo — AI Agent developer and IoT engineer. Selected work across LLM agents, connected systems and product interfaces.">
+  <meta name="twitter:image" content="https://myworks.guosisi.top/assets/og.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="preload" as="image" href="assets/images/email-agent-poster-1200.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Qisheng Guo","alternateName":"郭其晟","url":"https://myworks.guosisi.top/","email":"mailto:mr_guoqisheng@163.com","jobTitle":"AI Agent Developer & IoT Engineer","sameAs":["https://github.com/SisiGuo04"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Hong Kong Baptist University"},{"@type":"CollegeOrUniversity","name":"Dalian Institute of Science and Technology"}]}</script>
 </head>
-<body>
-    <div class="container">
-        <!-- 个人信息区域 -->
-        <header class="profile-section">
-            <div class="profile-card">
-                <div class="profile-avatar">
-                    <picture class="avatar">
-                        <img id="avatar-img" src="" alt="个人头像" loading="eager" width="120" height="120" />
-                    </picture>
-                </div>
-                <div class="profile-info">
-                    <h1 id="profile-name">郭思思</h1>
-                    <p class="profile-title">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                        <span id="profile-title-text">物联网工程专业本科生</span>
-                    </p>
-                    <div class="profile-location">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span id="profile-location-text">徐州，江苏，中国🇨🇳</span>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- 关于我 -->
-            <div class="about-section">
-                <div class="section-header">
-                    <i class="fas fa-user-circle"></i>
-                    <h2>关于我</h2>
-                </div>
-                <p id="profile-description" class="about-text"></p>
-            </div>
-            
-            <!-- 技术栈 -->
-            <div class="tech-section">
-                <div class="section-header">
-                    <i class="fas fa-code"></i>
-                    <h2>技术栈</h2>
-                </div>
-                <div class="tech-stack" id="tech-stack">
-                    <!-- 技术栈标签将通过JavaScript动态生成 -->
-                </div>
-            </div>
-            
-            <!-- 社交媒体 -->
-            <div class="social-section">
-                <div class="section-header">
-                    <i class="fas fa-share-alt"></i>
-                    <h2>社交媒体</h2>
-                </div>
-                <div class="social-links" id="social-links">
-                    <!-- 社交媒体链接将通过JavaScript动态生成 -->
-                </div>
-            </div>
-        </header>
-        
-        <!-- 项目展示区域 -->
-        <main class="projects-section">
-            <div class="section-header">
-                <i class="fas fa-folder-open"></i>
-                <h2>我的项目</h2>
-            </div>
-            <div class="projects-grid" id="projects-grid">
-                <!-- 项目卡片将通过JavaScript动态生成 -->
-            </div>
-        </main>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href="index.html" aria-label="Qisheng Guo — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Qisheng Guo</span>
+      <span class="brand-sub">Portfolio 2026</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a class="nav-link" href="work/">Work</a><a class="nav-link" href="about/">About</a><a class="nav-link" href="about/#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="availability"><span class="dot" aria-hidden="true"></span>Open to 2027</span>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
     </div>
-    
-    <!-- 微信二维码弹窗 -->
-    <div id="wechat-modal" class="modal">
-        <div class="modal-content">
-            <span class="close">&times;</span>
-            <h3 id="wechat-qr-title">关注我的公众号</h3>
-            <div class="qr-code">
-                <img id="wechat-qr-image" src="" alt="微信公众号二维码" style="max-width: 200px; max-height: 200px; border-radius: 8px;" />
-                <p id="wechat-qr-description">扫描二维码关注公众号</p>
-            </div>
-        </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+    <div class="mobile-menu-inner shell">
+      <div class="mobile-menu-top">
+        <span class="eyebrow">Menu</span>
+        <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>Close ×</button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="work/" style="--i:0">Work<span>01</span></a><a href="about/" style="--i:1">About<span>02</span></a><a href="about/#contact" style="--i:2">Contact<span>03</span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a href="mailto:mr_guoqisheng@163.com">mr_guoqisheng@163.com</a>
+        <span>Hong Kong / Dalian</span>
+      </div>
     </div>
-    
-    <!-- 版权信息 -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p class="copyright">
-                Copyright © 2025 - 2025 郭思思(GuoSisi). All rights reserved. 
-                <a href="terms-of-use.html" class="footer-link">Terms of Use</a> | 
-                <a href="privacy-policy.html" class="footer-link">Privacy Policy</a> | 
-                辽ICP备2024033391号
-            </p>
+  </div>
+</header>
+  <main id="main">
+
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow" data-reveal>郭其晟 / Portfolio 2026</p>
+        <h1 class="hero-title" id="hero-title" aria-label="Qisheng Guo" data-hero-title>Qisheng Guo</h1>
+        <p class="hero-sub" data-reveal style="--reveal-delay:120ms">AI Agent 开发者，物联网工程师。把模型能力做成可以被信任、被日常使用的产品。</p>
+        <div class="hero-status" data-reveal style="--reveal-delay:200ms">
+          <span class="status-item"><span class="dot" aria-hidden="true"></span>Open to 2027 AI product / agent engineering roles</span>
+          <span class="status-sep" aria-hidden="true">/</span>
+          <span class="status-item">Hong Kong / Dalian</span>
         </div>
-    </footer>
-    
-    <!-- 加载脚本 -->
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+      </div>
+      <div class="hero-media-wrap" data-reveal style="--reveal-delay:80ms">
+        <figure class="hero-figure">
+          <a class="hero-media media" href="work/email-agent/" aria-label="View Email Agent project" style="--lqip:url('data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASocACUAPwF8s1UrJ6QjJWmZYCAJaQDRgAt28NhpSr2AAAD+7T0tgDlBJmElhS7VALVqkezJ+fnf+R+H8FJv+Sydtj9rysfoh4BChbeV0BCgAAAA');background-color:#f2f0ed">
+            <img src="assets/images/email-agent-poster-1200.webp" srcset="assets/images/email-agent-poster-480.webp 480w, assets/images/email-agent-poster-800.webp 800w, assets/images/email-agent-poster-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 42vw, 460px" width="1200" height="1600" alt="Email Agent v2.3 产品海报，展示邮件预览、预约发送与新版界面。" loading="eager" decoding="async" fetchpriority="high" class="">
+          </a>
+          <figcaption>Email Agent — Mail, simply said. 2026</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="shell hero-bottom">
+      <a class="scroll-cue" href="#work"><span>Scroll</span> <span aria-hidden="true">↓</span></a>
+      <p class="hero-index" aria-hidden="true"><span>04</span> projects <span>/</span> <span>08</span> archive</p>
+      <div class="hero-social" aria-label="Social links"><a class="social-icon" href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer" aria-label="GitHub"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.02 1.53 1.02.88 1.52 2.3 1.08 2.86.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.02-2.68-.1-.25-.44-1.27.1-2.65 0 0 .83-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.8c.85 0 1.7.11 2.5.34 1.9-1.3 2.74-1.02 2.74-1.02.54 1.38.2 2.4.1 2.65.63.7 1.02 1.6 1.02 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a><a class="social-icon" href="mailto:mr_guoqisheng@163.com" aria-label="Email"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="social-icon" href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer" aria-label="Email Agent"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">AI Agents</span><span class="marquee-item">LangGraph</span><span class="marquee-item">FastAPI</span><span class="marquee-item">React / TypeScript</span><span class="marquee-item">STM32</span><span class="marquee-item">IoT</span><span class="marquee-item">Product Design</span><span class="marquee-item">AI Agents</span><span class="marquee-item">LangGraph</span><span class="marquee-item">FastAPI</span><span class="marquee-item">React / TypeScript</span><span class="marquee-item">STM32</span><span class="marquee-item">IoT</span><span class="marquee-item">Product Design</span>
+    </div>
+  </section>
+
+  <section class="section works-section" id="work" aria-labelledby="works-title">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <div>
+          <p class="eyebrow">01 / Selected Work</p>
+          <h2 id="works-title">Four projects, built end to end.</h2>
+        </div>
+        <p class="section-intro">从 AI Agent 到嵌入式系统，每个项目都从问题定义走到真实可用。</p>
+      </div>
+      <article class="work-feature" data-reveal>
+  <a class="work-feature-link" href="work/email-agent/" aria-label="Email Agent — featured case study">
+    <div class="feature-media media" style="--lqip:url('data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASocABIAPwFqr1GvJSQnsBgIAeAgCWkAAD5qM1DEAAD+79i7yRlNna64VOu8MftrUWg/hkllimoAAAAA');background-color:#f4f2f0">
+      <img src="assets/images/email-agent-preview-960.webp" srcset="assets/images/email-agent-preview-480.webp 480w, assets/images/email-agent-preview-960.webp 960w, assets/images/email-agent-preview-1440.webp 1440w" sizes="(max-width: 640px) 94vw, (max-width: 1200px) 90vw, 1120px" width="960" height="600" alt="Email Agent 收件工作台：左侧为导航与邮箱状态，中间为邮件列表，右侧为 AGENT 摘要与正文。" loading="lazy" decoding="async" class="">
+      <span class="media-overlay" aria-hidden="true"></span>
+      <span class="feature-view" aria-hidden="true">Open case study <span>↗</span></span>
+    </div>
+    <div class="feature-body">
+      <div class="feature-copy">
+        <p class="eyebrow">01 / Featured project</p>
+        <h3>Email Agent</h3>
+        <p class="feature-sub">一句话写信，确认后再发出。Agent 查收件箱、写草稿、做发送前体检；你点头，它才用你的邮箱投递。</p>
+      </div>
+      <div class="feature-meta">
+        <span>2026</span>
+        <span>AI & Agents · Product & Interface</span>
+        <span class="feature-arrow">View case <span aria-hidden="true">→</span></span>
+      </div>
+    </div>
+  </a>
+</article>
+      <div class="work-grid work-grid--three">
+        <article class="work-card" data-tags="iot product" data-reveal style="--reveal-delay:80ms">
+  <a class="work-card-link" href="work/lab-safety/" aria-label="Lab Safety — view project">
+    <div class="card-media-wrap">
+      <div class="media card-media" style="--lqip:url('data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADwBQCdASocABgAPwF4slQrJyQjKAgBYCAJYgC90dzugV5cj8Qvt4DaK6cN5Hh7ImoHjFNfYkwYgAD3TEPkcBThN7GCRFad8ZPsBfc2mWNSlKQr1fBdl329ktCiEefiVLGAqU+3sI9KDCT2z1yIBcjrI5tCvrUJ6APhgAc+puVSHFU9VoRzf1oJ9Vl3Cp98CmTdhYYtGH2f0q6GbrA+s9ZuWoTtJUrcUNm2NRAHdxrCh0D0+/8cQrBWyYF09j/M9eGA1E8xkFXRQca+sykIsirK626clhhhllfHFXnmRlQ6T0IT/c37sX+E03GaAg09aGlXmYNEY4ueJ9dwGAAAAA==');background-color:#6c6659;" data-media>
+  <img src="assets/images/lab-hardware-1200.webp" srcset="assets/images/lab-hardware-640.webp 640w, assets/images/lab-hardware-1200.webp 1200w, assets/images/lab-hardware-1800.webp 1800w, assets/images/lab-hardware-2400.webp 2400w, assets/images/lab-hardware-3068.webp 3068w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 580px" width="1200" height="1045" alt="实验室安全监测系统硬件整体。" loading="lazy" decoding="async" class="" style="object-position:58% 50%">
+  <span class="media-overlay" aria-hidden="true"></span><span class="media-arrow" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
+</div>
+      <span class="card-index" aria-hidden="true">02</span>
+      <span class="card-view" aria-hidden="true">View case <span>↗</span></span>
+    </div>
+    <div class="card-body">
+      <div class="card-copy">
+        <p class="card-kicker">IoT & Embedded · Product & Interface</p>
+        <h3>Lab Safety</h3>
+        <p class="card-sub">A lab that can sense, warn, and act.</p>
+      </div>
+      <span class="card-year">2026</span>
+    </div>
+  </a>
+</article><article class="work-card" data-tags="product ai" data-reveal style="--reveal-delay:160ms">
+  <a class="work-card-link" href="work/shici/" aria-label="Shici — view project">
+    <div class="card-media-wrap">
+      <div class="media card-media" style="--lqip:url('data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAACQBACdASocABUAPwFssE+rJaSiKA1RYCAJZQC/OBIvvZxmc+LwFTsIt0fbK1AA/teVLZpQsTv7kzzXYqQ0GtVPJhyuHN+2natgKnZ1VEdnqyGXdib8C9/mr9twUNJdmhJ4NsjZDlJIkPSlxCndK4djGGSoPmY09i8PjegMfWXPEE1AsSvAAA==');background-color:#c6cbc0;" data-media>
+  <img src="assets/images/shici-card-plate-960.webp" srcset="assets/images/shici-card-plate-480.webp 480w, assets/images/shici-card-plate-960.webp 960w, assets/images/shici-card-plate-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 580px" width="960" height="720" alt="拾词学习台界面。" loading="lazy" decoding="async" class="" style="object-position:50% 50%">
+  <span class="media-overlay" aria-hidden="true"></span><span class="media-arrow" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
+</div>
+      <span class="card-index" aria-hidden="true">03</span>
+      <span class="card-view" aria-hidden="true">View case <span>↗</span></span>
+    </div>
+    <div class="card-body">
+      <div class="card-copy">
+        <p class="card-kicker">Product & Interface · AI & Agents</p>
+        <h3>Shici</h3>
+        <p class="card-sub">拾词 — a quieter way to learn 18,424 words.</p>
+      </div>
+      <span class="card-year">2025</span>
+    </div>
+  </a>
+</article><article class="work-card" data-tags="ai product" data-reveal style="--reveal-delay:240ms">
+  <a class="work-card-link" href="work/zhiji/" aria-label="Zhiji — view project">
+    <div class="card-media-wrap">
+      <div class="media card-media" style="--lqip:url('data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASocABUAPwF0rVCrJyQisBgIAWAgCWkAACW+urydYRQaawAA/re0UsEq4J1WCTeqt0zwIzgjXRtbdlPndbuw6UoPqAwDsgISLrd8P8NraVuYAAAA');background-color:#d7d4cd;" data-media>
+  <img src="assets/images/zhiji-card-plate-960.webp" srcset="assets/images/zhiji-card-plate-480.webp 480w, assets/images/zhiji-card-plate-960.webp 960w, assets/images/zhiji-card-plate-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 580px" width="960" height="720" alt="知己欢迎界面，左侧为深色导航，右侧为对话入口。" loading="lazy" decoding="async" class="" style="object-position:50% 50%">
+  <span class="media-overlay" aria-hidden="true"></span><span class="media-arrow" aria-hidden="true"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19 19 5M9 5h10v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></span>
+</div>
+      <span class="card-index" aria-hidden="true">04</span>
+      <span class="card-view" aria-hidden="true">View case <span>↗</span></span>
+    </div>
+    <div class="card-body">
+      <div class="card-copy">
+        <p class="card-kicker">AI & Agents · Product & Interface</p>
+        <h3>Zhiji</h3>
+        <p class="card-sub">知己 — a local-first career agent.</p>
+      </div>
+      <span class="card-year">2025</span>
+    </div>
+  </a>
+</article>
+      </div>
+      <div class="section-foot" data-reveal>
+        <a class="text-link" href="work/">All work &amp; archive <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-teaser" aria-labelledby="about-teaser-title">
+    <div class="shell">
+      <div class="teaser-grid">
+        <div class="teaser-head" data-reveal>
+          <p class="eyebrow">02 / About</p>
+          <h2 id="about-teaser-title" class="statement"><span class="statement-line">把复杂留给系统，</span><span class="statement-line">把简单留给人。</span></h2>
+        </div>
+        <div class="teaser-copy" data-reveal style="--reveal-delay:80ms">
+          <p>我本科读物联网工程，现在在香港浸会大学读人工智能与数码媒体。做过 STM32、云端和移动端，也做过 LangGraph Agent。两端之间，我一直在做同一件事：把复杂系统收束成一个清晰、可靠的产品。</p>
+          <a class="text-link" href="about/">More about me <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="teaser-principles" data-reveal style="--reveal-delay:120ms">
+        <div class="principle">
+          <span class="principle-n">01</span>
+          <h3>先做对，再做多。</h3>
+          <p>先把边界、状态和失败路径做清楚，再谈扩展。</p>
+        </div><div class="principle">
+          <span class="principle-n">02</span>
+          <h3>把决定权留在用户手里。</h3>
+          <p>AI 可以建议、起草、提醒，但最后的确认必须是人。</p>
+        </div><div class="principle">
+          <span class="principle-n">03</span>
+          <h3>让复杂系统看起来安静。</h3>
+          <p>好的产品不是把所有能力摊开，而是让该出现的东西在正确的时候出现。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+  <div class="shell cta-grid">
+    <div class="cta-main" data-reveal>
+      <p class="eyebrow">Have a project in mind?</p>
+      <a class="cta-title" id="cta-title" href="mailto:mr_guoqisheng@163.com">Let&rsquo;s make it. <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="cta-aside" data-reveal style="--reveal-delay:80ms">
+      <p>如果你在做 AI 产品、Agent 工作流或软硬件结合的东西，欢迎来信。聊聊你现在卡住的地方，或者只是想打个招呼。</p>
+      <div class="cta-foot">
+        <span class="status-item"><span class="dot" aria-hidden="true"></span>Open to 2027 AI product / agent engineering roles</span>
+        <span>Hong Kong / Dalian</span>
+      </div>
+    </div>
+  </div>
+</section>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-left">
+      <p>© 2026 Qisheng Guo</p>
+      <p class="footer-note">Designed &amp; built in Hong Kong.</p>
+    </div>
+    <button class="back-to-top" type="button" data-back-top>Back to top <span aria-hidden="true">↑</span></button>
+    <div class="footer-social">
+      <a href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="mailto:mr_guoqisheng@163.com">Email</a>
+      <a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Email Agent</a>
+    </div>
+  </div>
+</footer>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden data-lightbox-root>
+  <button class="lightbox-close" type="button" aria-label="Close image viewer" data-lightbox-close>Close ×</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous image" data-lightbox-prev>←</button>
+  <figure class="lightbox-figure">
+    <img alt="" data-lightbox-img>
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button class="lightbox-next" type="button" aria-label="Next image" data-lightbox-next>→</button>
+</div>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

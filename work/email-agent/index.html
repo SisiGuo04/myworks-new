@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Agent — Qisheng Guo</title>
+  <meta name="description" content="Email Agent 把「写一封邮件」收成一轮对话：说给谁、说什么、带什么附件；Agent 查通讯录、搜来信、写成可编辑的草稿；你确认之后，它才用你自己的 SMTP 发出去。当前版本 v2.3.0 把重点放在「少惦记、少出错」。">
+  <meta name="author" content="Qisheng Guo">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="canonical" href="https://myworks.guosisi.top/work/email-agent/">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Qisheng Guo — Portfolio 2026">
+  <meta property="og:title" content="Email Agent — Qisheng Guo">
+  <meta property="og:description" content="Email Agent 把「写一封邮件」收成一轮对话：说给谁、说什么、带什么附件；Agent 查通讯录、搜来信、写成可编辑的草稿；你确认之后，它才用你自己的 SMTP 发出去。当前版本 v2.3.0 把重点放在「少惦记、少出错」。">
+  <meta property="og:url" content="https://myworks.guosisi.top/work/email-agent/">
+  <meta property="og:image" content="https://myworks.guosisi.top/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Qisheng Guo — AI agents and connected systems.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Email Agent — Qisheng Guo">
+  <meta name="twitter:description" content="Email Agent 把「写一封邮件」收成一轮对话：说给谁、说什么、带什么附件；Agent 查通讯录、搜来信、写成可编辑的草稿；你确认之后，它才用你自己的 SMTP 发出去。当前版本 v2.3.0 把重点放在「少惦记、少出错」。">
+  <meta name="twitter:image" content="https://myworks.guosisi.top/assets/og.jpg">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="../../favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  
+  <link rel="preload" href="../../assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/source-serif.woff2" as="font" type="font/woff2" crossorigin>
+  
+  <link rel="preload" as="image" href="../../assets/images/email-agent-inbox-960.webp" fetchpriority="high">
+  <link rel="stylesheet" href="../../assets/css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Qisheng Guo","alternateName":"郭其晟","url":"https://myworks.guosisi.top/","email":"mailto:mr_guoqisheng@163.com","jobTitle":"AI Agent Developer & IoT Engineer","sameAs":["https://github.com/SisiGuo04"],"alumniOf":[{"@type":"CollegeOrUniversity","name":"Hong Kong Baptist University"},{"@type":"CollegeOrUniversity","name":"Dalian Institute of Science and Technology"}]}</script>
+</head>
+<body class="page-project">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-header>
+  <div class="shell header-inner">
+    <a class="brand" href="../../index.html" aria-label="Qisheng Guo — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Qisheng Guo</span>
+      <span class="brand-sub">Portfolio 2026</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <a class="nav-link" href="../../work/" aria-current="page">Work</a><a class="nav-link" href="../../about/">About</a><a class="nav-link" href="../../about/#contact">Contact</a>
+    </nav>
+    <div class="header-right">
+      <span class="availability"><span class="dot" aria-hidden="true"></span>Open to 2027</span>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+    <div class="mobile-menu-inner shell">
+      <div class="mobile-menu-top">
+        <span class="eyebrow">Menu</span>
+        <button class="menu-close" type="button" aria-label="Close menu" data-menu-close>Close ×</button>
+      </div>
+      <nav class="mobile-nav" aria-label="Mobile">
+        <a href="../../work/" style="--i:0" aria-current="page">Work<span>01</span></a><a href="../../about/" style="--i:1">About<span>02</span></a><a href="../../about/#contact" style="--i:2">Contact<span>03</span></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a href="mailto:mr_guoqisheng@163.com">mr_guoqisheng@163.com</a>
+        <span>Hong Kong / Dalian</span>
+      </div>
+    </div>
+  </div>
+</header>
+  <main id="main">
+
+  <section class="project-cover" aria-label="Email Agent cover image">
+    <div class="cover-media media" style="--lqip:url('data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASocABIAPwF6tVQrJ6UjKAgBYCAJaQDLaBEcrLriusAA/u1KflG3IBHD7lMuOHaiR4bKyXcXF5zSUlqRuFlBwNzalrXaWj6qBZb7VwxQAAA=');background-color:#f1efec">
+      <img src="../../assets/images/email-agent-inbox-960.webp" srcset="../../assets/images/email-agent-inbox-480.webp 480w, ../../assets/images/email-agent-inbox-960.webp 960w, ../../assets/images/email-agent-inbox-1440.webp 1440w" sizes="100vw" width="960" height="600" alt="Email Agent 收件工作台：左侧为导航与邮箱状态，中间为邮件列表，右侧为 AGENT 摘要与正文。" loading="eager" decoding="async" fetchpriority="high" class="" style="object-position:50% 50%">
+    </div>
+  </section>
+
+  <section class="project-head">
+    <div class="shell">
+      <a class="back-link" href="../../work/">← All work</a>
+      <div class="project-title" data-reveal>
+        <span class="project-ghost-index" aria-hidden="true">01</span>
+        <p class="eyebrow">01 / Case study · AI & Agents / Product & Interface</p>
+        <h1>Email Agent</h1>
+        <p class="project-subtitle">Mail, simply said.</p>
+      </div>
+      <div data-reveal style="--reveal-delay:80ms">
+        <div class="project-meta">
+  <div class="meta-item"><span class="meta-label">Role</span><p>Product design · Frontend · Backend · Agent</p></div>
+  <div class="meta-item"><span class="meta-label">Timeline</span><p>2026.09 — now · v2.3.0</p></div>
+  <div class="meta-item"><span class="meta-label">Tools</span><p>React, TypeScript, FastAPI, LangGraph, SQLite, SMTP / IMAP, SSE</p></div>
+  <div class="project-links"><a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Live site <span aria-hidden="true">↗</span></a><a href="https://emailagent.guosisi.top/updates" target="_blank" rel="noreferrer">v2.3.0 notes <span aria-hidden="true">↗</span></a></div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-body">
+    <div class="shell">
+      <div class="project-layout">
+      <aside class="project-rail" aria-label="Case study contents">
+        <div class="rail-inner">
+          <p class="rail-label">Contents</p>
+          <ol class="rail-list">
+            <li><a class="rail-link" href="#problem" data-rail-link="problem"><span>01</span>The problem</a></li><li><a class="rail-link" href="#paths" data-rail-link="paths"><span>02</span>Two paths, one conversation</a></li><li><a class="rail-link" href="#surfaces" data-rail-link="surfaces"><span>03</span>The product surfaces</a></li><li><a class="rail-link" href="#release" data-rail-link="release"><span>04</span>What changed in v2.3</a></li><li><a class="rail-link" href="#safety" data-rail-link="safety"><span>05</span>Safety as a feature</a></li><li><a class="rail-link" href="#learned" data-rail-link="learned"><span>06</span>What I learned</a></li>
+          </ol>
+          <span class="rail-line" aria-hidden="true"></span>
+        </div>
+      </aside>
+      <div class="project-content">
+        <div class="project-lead-wrap" data-reveal>
+          <p class="project-lead">Email Agent 把「写一封邮件」收成一轮对话：说给谁、说什么、带什么附件；Agent 查通讯录、搜来信、写成可编辑的草稿；你确认之后，它才用你自己的 SMTP 发出去。当前版本 v2.3.0 把重点放在「少惦记、少出错」。</p>
+          <div class="project-facts"><div class="fact"><span class="fact-value">16</span><span class="fact-label">Agent tools</span></div><div class="fact"><span class="fact-value">4</span><span class="fact-label">New in v2.3</span></div><div class="fact"><span class="fact-value">1</span><span class="fact-label">Confirmation gate</span></div></div>
+        </div>
+        <div class="prose">
+          <section class="prose-section" id="problem" aria-labelledby="problem-title" data-reveal>
+            <p class="prose-kicker">01</p>
+            <h2 id="problem-title">The problem</h2>
+            <p>发一封普通的邮件，往往要在邮箱、通讯录、附件和措辞之间来回切换。工作台里还堆着未读、待发、跟进和截止日期。AI 写作工具能帮你写正文，却通常停在「复制这段文字」——真正的发送仍然要回到邮箱里完成。</p>
+<p>我想做的不是一个更会写邮件的聊天框，而是一个能走完整个动作、又在最后一步停下来的助手。它需要理解语境、查得到信息、记得住当前邮箱，也需要知道什么时候不该替用户做决定。</p>
+<blockquote><p>Agent 产品的核心，不是让模型说得更多，而是让它在关键时刻停下来，把决定权交还给人。</p></blockquote>
+          </section><section class="prose-section" id="paths" aria-labelledby="paths-title" data-reveal>
+            <p class="prose-kicker">02</p>
+            <h2 id="paths-title">Two paths, one conversation</h2>
+            <p>对话入口只有一处，背后是两条路径。明显是在写信时，系统用 Pydantic 做结构化抽取，一次生成收件人、主题、正文和附件；查工作台、收件箱、联系人、定时发送、跟进提醒等请求，则进入 LangGraph 的 ReAct 工具循环。</p>
+<p>两条路径共享同一份会话上下文：当前邮箱、已上传文件、当前草稿。工具通过服务端 ContextVar 拿到用户身份，而不是让模型在参数里传 user_id。这样既减少了模型出错的面积，也避免了身份伪造。</p>
+<figure class="prose-figure" data-reveal>
+  <a class="figure-media media" href="../../assets/images/email-agent-chat-1440.webp" data-lightbox data-caption="对话：说清收件人、事由与附件，Agent 生成可编辑的草稿。" data-alt="Email Agent 对话界面：左侧会话列表，中间是自然语言输入与草稿，右侧是当前邮箱状态。" style="--lqip:url('data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAgCdASocABIAPwF4tFQrJySkKAgBYCAJaQAAPaOgAP7v+DPHfkSrSwGe/HZiefKQH9mbDspQAA==');background-color:#f5f3ef">
+    <img src="../../assets/images/email-agent-chat-960.webp" srcset="../../assets/images/email-agent-chat-480.webp 480w, ../../assets/images/email-agent-chat-960.webp 960w, ../../assets/images/email-agent-chat-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="600" alt="Email Agent 对话界面：左侧会话列表，中间是自然语言输入与草稿，右侧是当前邮箱状态。" loading="lazy" decoding="async" class="">
+  </a>
+  <figcaption>对话：说清收件人、事由与附件，Agent 生成可编辑的草稿。</figcaption>
+</figure>
+<div class="flow" data-reveal>
+  <div class="flow-step">
+    <span class="flow-n">01</span>
+    <h3>Describe</h3>
+    <p>自然语言、文件或语音</p>
+  </div><div class="flow-step">
+    <span class="flow-n">02</span>
+    <h3>Draft</h3>
+    <p>结构化抽取与工具循环</p>
+  </div><div class="flow-step">
+    <span class="flow-n">03</span>
+    <h3>Preview</h3>
+    <p>收件人、正文、附件可改</p>
+  </div><div class="flow-step">
+    <span class="flow-n">04</span>
+    <h3>Send</h3>
+    <p>确认后走你的 SMTP</p>
+  </div>
+</div>
+<p>发送被拆成两步：create_email_draft 只生成草稿，send_email 必须收到 confirmed=True。预览卡片也可以直接走 REST 发送，不经过模型。收件人不在通讯录时，Agent 会追问完整地址，而不是猜一个。</p>
+          </section><section class="prose-section" id="surfaces" aria-labelledby="surfaces-title" data-reveal>
+            <p class="prose-kicker">03</p>
+            <h2 id="surfaces-title">The product surfaces</h2>
+            <p>新版把日常动作收进一个工作台：未读、待发、跟进、截止日期和「我在等谁回」按紧急度排在一起；收件箱提供 AGENT 摘要、翻译和稍后处理；通讯录支持拼音索引、分组和 CSV 导入。</p>
+<p>这些页面共同解决一个体验问题：用户不应该为了确认一件事，在五个页面之间来回找。对话负责推进任务，工作台负责让状态可见。</p>
+<div class="prose-grid" data-reveal>
+  <figure class="prose-grid-item">
+    <a class="figure-media media" href="../../assets/images/email-agent-inbox-1440.webp" data-lightbox data-caption="收件工作台：摘要、翻译、稍后处理与跟进集中在一屏。" data-alt="Email Agent 收件工作台：邮件列表、AGENT 摘要与正文在同一屏。" style="--lqip:url('data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABwAwCdASocABIAPwF6tVQrJ6UjKAgBYCAJaQDLaBEcrLriusAA/u1KflG3IBHD7lMuOHaiR4bKyXcXF5zSUlqRuFlBwNzalrXaWj6qBZb7VwxQAAA=');background-color:#f1efec">
+      <img src="../../assets/images/email-agent-inbox-960.webp" srcset="../../assets/images/email-agent-inbox-480.webp 480w, ../../assets/images/email-agent-inbox-960.webp 960w, ../../assets/images/email-agent-inbox-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 460px" width="960" height="600" alt="Email Agent 收件工作台：邮件列表、AGENT 摘要与正文在同一屏。" loading="lazy" decoding="async" class="">
+    </a>
+    <figcaption>收件工作台：摘要、翻译、稍后处理与跟进集中在一屏。</figcaption>
+  </figure><figure class="prose-grid-item">
+    <a class="figure-media media" href="../../assets/images/email-agent-contacts-1440.webp" data-lightbox data-caption="通讯录：拼音索引、分组与 CSV 导入。" data-alt="Email Agent 通讯录：拼音索引、联系人列表与新增表单。" style="--lqip:url('data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABQAwCdASocABIAPwFysFCrJySjsBgIAWAgCWkAAD5qNr9KuAD+7/V1pRjSqto7/pPvUb7/d3CBC1ZUL8gAAA==');background-color:#f6f4f1">
+      <img src="../../assets/images/email-agent-contacts-960.webp" srcset="../../assets/images/email-agent-contacts-480.webp 480w, ../../assets/images/email-agent-contacts-960.webp 960w, ../../assets/images/email-agent-contacts-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 460px" width="960" height="600" alt="Email Agent 通讯录：拼音索引、联系人列表与新增表单。" loading="lazy" decoding="async" class="">
+    </a>
+    <figcaption>通讯录：拼音索引、分组与 CSV 导入。</figcaption>
+  </figure>
+</div>
+          </section><section class="prose-section" id="release" aria-labelledby="release-title" data-reveal>
+            <p class="prose-kicker">04</p>
+            <h2 id="release-title">What changed in v2.3</h2>
+            <p>v2.3.0 是让产品从「能用」变成「愿意每天用」的一次更新。它没有增加更多入口，而是把四件容易忘的事交给系统：</p>
+<ul class="prose-list"><li>风格克隆：从你已发出的邮件里抽取用词与语气，草稿更接近你本人；可随时关闭。</li><li>截止日期雷达：从来信正文识别「周三前」「下月 5 号」这类时间承诺，转成提醒与时间轴。</li><li>我在等谁回：检测发出后多日无回复、且原邮件含疑问或请求的邮件，主动提醒跟进。</li><li>发送前体检：检查附件、主题、收件人域名、占位符、群发退订与可疑链接。</li></ul>
+<figure class="prose-figure" data-reveal>
+  <a class="figure-media media" href="../../assets/images/email-agent-preview-1440.webp" data-lightbox data-caption="邮件预览：主题、正文、引用与预约时间在同一张卡里确认。" data-alt="Email Agent 邮件预览：收件人、主题、正文、引用与预约发送时间。" style="--lqip:url('data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAABQAwCdASocABIAPwFqr1GvJSQnsBgIAeAgCWkAAD5qM1DEAAD+79i7yRlNna64VOu8MftrUWg/hkllimoAAAAA');background-color:#f4f2f0">
+    <img src="../../assets/images/email-agent-preview-960.webp" srcset="../../assets/images/email-agent-preview-480.webp 480w, ../../assets/images/email-agent-preview-960.webp 960w, ../../assets/images/email-agent-preview-1440.webp 1440w" sizes="(max-width: 640px) 92vw, 720px" width="960" height="600" alt="Email Agent 邮件预览：收件人、主题、正文、引用与预约发送时间。" loading="lazy" decoding="async" class="">
+  </a>
+  <figcaption>邮件预览：主题、正文、引用与预约时间在同一张卡里确认。</figcaption>
+</figure>
+<p>这些能力都不替用户做决定，只是把「可能需要你处理」的事提前摆出来。它们让 Agent 更像一个可靠的助理，而不是一个更吵的收件箱。</p>
+          </section><section class="prose-section" id="safety" aria-labelledby="safety-title" data-reveal>
+            <p class="prose-kicker">05</p>
+            <h2 id="safety-title">Safety as a feature</h2>
+            <p>邮件是真实副作用，所以安全不能只写在提示词里。授权码用 Fernet 加密后写入本地数据库；接口不回显；发送前必须确认；非开发环境启动时会检查弱密钥、演示模式和默认管理员口令，不满足就拒绝启动。</p>
+<ul class="prose-list"><li>不猜收件人邮箱；通讯录找不到就追问完整地址。</li><li>草稿与发送分离；send_email 必须显式确认。</li><li>授权码加密存储，接口与日志不回显。</li><li>发送前体检会拦截附件遗漏、域名拼写、占位符残留与可疑链接。</li><li>演示模式、mock 支付与默认口令在生产环境被硬性拦截。</li></ul>
+<p>这些约束让项目少了一点「演示感」，但换来了可以真正交给别人使用的底气。比起多接一个模型，我更愿意先把这些边界做清楚。</p>
+          </section><section class="prose-section" id="learned" aria-labelledby="learned-title" data-reveal>
+            <p class="prose-kicker">06</p>
+            <h2 id="learned-title">What I learned</h2>
+            <p>最难的部分不是调用模型，而是把状态机、工具边界和人机交接做清楚。模型可以生成一封很漂亮的信，但只有当用户知道「它现在不会发，除非我点头」，信任才成立。</p>
+<p>v2.3 让我更确定：Agent 产品的价值不在于替用户做更多，而在于把「需要被记住的事」接过去。下一步我想继续打磨更细的发送前体检、更自然的跟进策略，以及多邮箱场景下的权限边界。</p>
+          </section>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-section" aria-label="Next project">
+    <div class="shell">
+      <a class="next-card" href="../../work/lab-safety/" aria-label="Next project: Lab Safety">
+  <div class="next-copy">
+    <p class="eyebrow">Next project</p>
+    <h2>Lab Safety</h2>
+    <p class="next-sub">A lab that can sense, warn, and act.</p>
+    <p class="next-meta">IoT & Embedded · Product & Interface <span>·</span> 2026</p>
+    <span class="next-arrow" aria-hidden="true">→</span>
+  </div>
+  <div class="next-media"><div class="media " style="--lqip:url('data:image/webp;base64,UklGRgoBAABXRUJQVlA4IP4AAADwBQCdASocABgAPwF4slQrJyQjKAgBYCAJYgC90dzugV5cj8Qvt4DaK6cN5Hh7ImoHjFNfYkwYgAD3TEPkcBThN7GCRFad8ZPsBfc2mWNSlKQr1fBdl329ktCiEefiVLGAqU+3sI9KDCT2z1yIBcjrI5tCvrUJ6APhgAc+puVSHFU9VoRzf1oJ9Vl3Cp98CmTdhYYtGH2f0q6GbrA+s9ZuWoTtJUrcUNm2NRAHdxrCh0D0+/8cQrBWyYF09j/M9eGA1E8xkFXRQca+sykIsirK626clhhhllfHFXnmRlQ6T0IT/c37sX+E03GaAg09aGlXmYNEY4ueJ9dwGAAAAA==');background-color:#6c6659;" data-media>
+  <img src="../../assets/images/lab-hardware-1200.webp" srcset="../../assets/images/lab-hardware-640.webp 640w, ../../assets/images/lab-hardware-1200.webp 1200w, ../../assets/images/lab-hardware-1800.webp 1800w, ../../assets/images/lab-hardware-2400.webp 2400w, ../../assets/images/lab-hardware-3068.webp 3068w" sizes="(max-width: 640px) 92vw, 440px" width="1200" height="1045" alt="实验室安全监测系统硬件整体。" loading="lazy" decoding="async" class="" style="object-position:58% 50%">
+  
+</div></div>
+</a>
+    </div>
+  </section>
+  
+  </main>
+  <footer class="site-footer">
+  <div class="shell footer-grid">
+    <div class="footer-left">
+      <p>© 2026 Qisheng Guo</p>
+      <p class="footer-note">Designed &amp; built in Hong Kong.</p>
+    </div>
+    <button class="back-to-top" type="button" data-back-top>Back to top <span aria-hidden="true">↑</span></button>
+    <div class="footer-social">
+      <a href="https://github.com/SisiGuo04" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="mailto:mr_guoqisheng@163.com">Email</a>
+      <a href="https://emailagent.guosisi.top/" target="_blank" rel="noreferrer">Email Agent</a>
+    </div>
+  </div>
+</footer>
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden data-lightbox-root>
+  <button class="lightbox-close" type="button" aria-label="Close image viewer" data-lightbox-close>Close ×</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous image" data-lightbox-prev>←</button>
+  <figure class="lightbox-figure">
+    <img alt="" data-lightbox-img>
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button class="lightbox-next" type="button" aria-label="Next image" data-lightbox-next>→</button>
+</div>
+  <script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
