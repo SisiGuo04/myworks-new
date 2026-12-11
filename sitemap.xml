@@ -1,37 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sisiguo04.github.io/myworks-new/</loc>
+    <loc>https://wyweb.guosisi.top/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sisiguo04.github.io/myworks-new/work/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://sisiguo04.github.io/myworks-new/about/</loc>
+    <loc>https://wyweb.guosisi.top/work/email-agent/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sisiguo04.github.io/myworks-new/work/email-agent/</loc>
+    <loc>https://wyweb.guosisi.top/work/lab-safety/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sisiguo04.github.io/myworks-new/work/lab-safety/</loc>
+    <loc>https://wyweb.guosisi.top/work/shici/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sisiguo04.github.io/myworks-new/work/shici/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://sisiguo04.github.io/myworks-new/work/zhiji/</loc>
+    <loc>https://wyweb.guosisi.top/work/zhiji/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sisiguo04.github.io/myworks-new/sitemap.xml
+Sitemap: https://wyweb.guosisi.top/sitemap.xml
