@@ -59,7 +59,7 @@
     <dl class="project-meta">
       <div><dt>我负责的部分</dt><dd>独立完成硬件、固件、后端及双端应用</dd></div>
       <div><dt>项目时间</dt><dd>2025.11 — 2026.05</dd></div>
-      <div><dt>技术栈</dt><dd>STM32F103 / F407, ESP8266, MQTT / OneNET, Spring Boot, Vue, Android, MySQL</dd></div>
+      <div><dt>技术栈</dt><dd>STM32F103C8T6 / STM32F407ZGT6, DHT11, MQ-2, MQ-135, 火焰 / Rd-03, NRF24L01, RC522, ESP8266, OLED, MQTT / OneNET, Spring Boot, Vue, Android, MySQL</dd></div>
     </dl>
   </section>
     <div class="container project-layout">
@@ -70,9 +70,9 @@
         <section class="detail-section" id="brief">
           <p class="kicker">01 / Brief</p><h2>项目背景</h2><p>本科毕业设计。用 STM32 采集温湿度、烟雾、空气质量、明火与人体存在，经 ESP8266 和 OneNET 上云；Spring Boot 负责业务与告警，Vue 与 Android 端负责监控和远程控制。</p><p>实验室的安全检查通常依赖人：闻得到烟味、看得到明火、记得关门。但气体泄漏、温度异常和忘记关门，往往发生在没人注意的时候。</p><p>我希望即使没人盯着后台，现场的网关也能判断异常、触发报警。联网后，值班人员还能从手机或网页查看记录、远程控制设备。</p><div class="facts"><div><strong>3</strong><p>系统层级</p></div><div><strong>5</strong><p>传感器类型</p></div><div><strong>2</strong><p>客户端</p></div></div>
         </section><section class="detail-section" id="constraints">
-          <p class="kicker">02 / Constraints</p><h2>设计约束</h2><article class="constraint"><h3>断网也要能用</h3><p>门禁、报警、OLED 本地菜单不依赖云；网络恢复后再同步。</p></article><article class="constraint"><h3>真实传感器会抖</h3><p>阈值、延时和异常快照要能解释一次报警为什么发生。</p></article><article class="constraint"><h3>多端必须一致</h3><p>Web、Android、OLED 对门/报警/数据的状态要能对上。</p></article>
+          <p class="kicker">02 / Constraints</p><h2>设计约束</h2><article class="constraint"><h3>断网也要能用</h3><p>门禁、报警、OLED 本地菜单不依赖云；网络恢复后再同步。</p></article><article class="constraint"><h3>真实传感器会抖</h3><p>阈值、5 秒时间窗和异常快照要能解释一次报警为什么发生。</p></article><article class="constraint"><h3>多端必须一致</h3><p>Web、Android、OLED 对门/报警/数据的状态要能对上。</p></article>
         </section><section class="detail-section" id="system">
-          <p class="kicker">03 / System</p><h2>系统实现</h2><p>我把系统分成硬件感知、云端服务、应用展示三层。终端用 STM32F103 和 RC522 读卡，通过 NRF24L01 把开门指令发给网关；网关用 STM32F407 汇聚传感器数据，驱动舵机、继电器、蜂鸣器和 OLED，再通过 ESP8266 以 MQTT 接入 OneNET。</p><p>云端由 OneNET 和自研 Spring Boot 服务组成：前者负责设备连接，后者负责状态同步、异常监测、用户与权限。Vue 管理后台和 Android App 通过 HTTP API 读取数据、下发控制。</p><div class="architecture">
+          <p class="kicker">03 / System</p><h2>系统实现</h2><p>我把系统分成硬件感知、云端服务、应用展示三层。终端用 STM32F103C8T6 和 RC522 读卡，通过 NRF24L01 把开门指令发给网关；网关用 STM32F407ZGT6 汇聚 DHT11 温湿度、MQ-2 烟雾、MQ-135 空气质量、火焰和 Rd-03 人体感应数据，驱动舵机、继电器、蜂鸣器和 OLED，再通过 ESP8266 以 MQTT 接入 OneNET。检测到明火时，网关在本地直接触发蜂鸣器、红灯并开门。</p><p>云端由 OneNET 和自研 Spring Boot 服务组成：前者负责设备连接，后者负责状态同步、异常监测、用户与权限。Vue 管理后台和 Android App 通过 HTTP API 读取数据、下发控制。</p><div class="architecture">
     <div><strong>Terminal</strong><p>STM32F103<br>RC522<br>NRF24L01</p></div><div><strong>Gateway</strong><p>STM32F407<br>Sensors<br>OLED / Relay</p></div><div><strong>Cloud</strong><p>OneNET<br>Spring Boot<br>MySQL</p></div><div><strong>Clients</strong><p>Vue<br>Android<br>ECharts</p></div>
   </div><figure class="detail-figure">
     <button class="figure-media" aria-label="放大图片，实验室环境安全监测系统总体架构图，包含硬件感知层、云端服务层与应用展示层。">
@@ -94,9 +94,13 @@
     <span class="mono">03</span>
     <div><h3>多端状态用同一套语义</h3><p>门、报警、在线状态由后端统一映射，Web / Android 不各自猜。</p>
     <p class="tradeoff"><b>取舍</b>客户端共用状态定义，新增一种设备状态时需要同步更新接口。</p></div>
+  </article><article class="decision">
+    <span class="mono">04</span>
+    <div><h3>用 5 秒时间窗防抖</h3><p>传感器状态变化要连续保持 5 秒才确认；网关还有通信超时复位、1 小时运行超时复位和主动心跳，让现场在无人值守时也能稳定运行。</p>
+    <p class="tradeoff"><b>取舍</b>报警会慢半拍，换来更少的误报和更长的连续运行时间。</p></div>
   </article>
         </section><section class="detail-section" id="evidence">
-          <p class="kicker">05 / In Practice</p><h2>实现效果</h2><p>后端用 Spring Boot + MySQL，定时任务每 10 秒检查一次设备状态；异常时把完整环境快照写入 abnormal_data。JWT 负责登录态，MyBatis 负责数据访问，接口支持按设备名称过滤历史数据。</p><p>前端用 Vue + ECharts 展示趋势，Android 端用 MPAndroidChart 展示最近 60 条数据；异常页固定横屏，用表格展示时间、设备与各项指标。</p>
+          <p class="kicker">05 / In Practice</p><h2>实现效果</h2><p>后端用 Spring Boot + MySQL，定时任务每 10 秒检查一次设备状态；异常时把完整环境快照写入 abnormal_data。JWT 负责登录态，MyBatis 负责数据访问，接口支持按设备名称过滤历史数据。</p><p>Web 端用 Vue + ECharts 展示四类历史趋势，明火时全屏红屏并响警报；管理员可筛选异常记录并导出带水印 PDF。Android 端每 0.5 秒轮询，用 MPAndroidChart 展示最近 60 条数据；异常时通过高优先级通知提醒，异常页固定横屏，用表格展示时间、设备与各项指标。</p>
     <div class="evidence-grid"><figure class="detail-figure">
     <button class="figure-media" aria-label="放大图片，主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。">
     <img src="../../assets/images/lab-oled-1200.webp" srcset="../../assets/images/lab-oled-640.webp 640w, ../../assets/images/lab-oled-1200.webp 1200w, ../../assets/images/lab-oled-1800.webp 1800w, ../../assets/images/lab-oled-2214.webp 2214w" sizes="(max-width: 900px) 91vw, 840px" width="1200" height="674" alt="主控板上的 OLED 显示屏，显示实验室环境安全、温度与湿度。" loading="lazy" decoding="async" class="">
@@ -123,7 +127,7 @@
   </button>
     <figcaption><span>Fig. 05</span>Web 管理后台：温湿度、空气质量与可燃气体趋势。</figcaption>
   </figure>
-    <h3 class="list-title">测试过的路径</h3><ul><li>用真实传感器触发火焰、烟雾与门禁状态，检查 OLED、蜂鸣器、继电器是否同步。</li><li>检查 Web 曲线与 Android 列表是否看到同一条异常记录。</li><li>断网、重启后检查本地报警与状态恢复。</li><li>检查连续运行一小时后的自动软重启。这个机制仍需通过更长时间的运行测试来评估。</li></ul>
+    <h3 class="list-title">测试过的路径</h3><ul><li>用真实传感器触发火焰、烟雾与门禁状态，检查 OLED、蜂鸣器、继电器是否同步。</li><li>用 5 秒时间窗确认烟雾、明火等状态，验证传感器抖动不会立刻触发报警。</li><li>检查 Web 曲线与 Android 列表是否看到同一条异常记录。</li><li>断网、重启后检查本地报警与状态恢复。</li><li>检查连续运行一小时后的自动软重启。这个机制仍需通过更长时间的运行测试来评估。</li></ul>
         </section><section class="detail-section" id="next">
           <p class="kicker">06 / Next Steps</p><h2>复盘与计划</h2><p>最耗时的调试出现在三端状态不一致的时候。比如门已经打开，手机还显示关闭，这时要从设备上报、网关同步和客户端刷新逐段排查。</p><p>下一版我想先完善设备校时、离线缓存和告警分级，再测试不同断网时长下的恢复过程。</p>
         </section>
